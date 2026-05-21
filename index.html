@@ -535,6 +535,18 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 .rv-d2{transition-delay:.16s}
 .rv-d3{transition-delay:.24s}
 
+/* ===== LANG SWITCHER ===== */
+.lang-sw{display:flex;align-items:center;gap:6px;margin-left:12px}
+.lang-btn{
+  background:none;border:2px solid transparent;
+  cursor:pointer;border-radius:8px;padding:3px 5px;
+  transition:all .2s;opacity:.45;line-height:1;
+  display:flex;align-items:center;justify-content:center
+}
+.lang-btn img{width:26px;height:18px;border-radius:3px;display:block;object-fit:cover}
+.lang-btn:hover{opacity:.8;background:var(--pale2)}
+.lang-btn.active{opacity:1;border-color:var(--rose);background:var(--pale2)}
+
 @media(max-width:600px){
   nav{padding:0 1rem}
   .nav-links .nlink{display:none}
@@ -572,10 +584,18 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
     </div>
   </a>
   <div class="nav-links">
-    <a class="nlink" href="#productos">Carta</a>
-    <a class="nlink" href="#pedidos">Pedidos</a>
-    <a class="nlink" href="#nosotros">Nosotros</a>
+    <a class="nlink" id="nav-lnk-carta" href="#productos">Carta</a>
+    <a class="nlink" id="nav-lnk-pedidos" href="#pedidos">Pedidos</a>
+    <a class="nlink" id="nav-lnk-nosotros" href="#nosotros">Nosotros</a>
     <a class="nav-cta" id="nav-wa" href="#">📱 WhatsApp</a>
+    <div class="lang-sw">
+      <button class="lang-btn active" id="lang-es" onclick="setLang('es')" title="Español">
+        <img src="https://flagcdn.com/w40/es.png" alt="Español">
+      </button>
+      <button class="lang-btn" id="lang-fr" onclick="setLang('fr')" title="Français">
+        <img src="https://flagcdn.com/w40/fr.png" alt="Français">
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -585,7 +605,7 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
   <div class="h-blob2"></div>
   <div class="h-blob3"></div>
 
-  <div class="hero-badge">✨ Repostería Artesanal · Lima, Perú</div>
+  <div class="hero-badge" id="hero-badge">✨ Repostería Artesanal · Lima, Perú</div>
 
   <div class="hero-logo-wrap">
     <img id="hero-logo-img" src="logo.png" alt="Petit Bonheur" style="display:block">
@@ -596,21 +616,21 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
   <span class="hero-sc">by Mila</span>
 
   <div class="hero-div">♥</div>
-  <p class="hero-sub">· Dulces momentos · Lima, Perú ·</p>
+  <p class="hero-sub" id="hero-sub">· Dulces momentos · Lima, Perú ·</p>
 
   <div class="hero-pills">
-    <span class="pill">🌸 Hecho con amor</span>
-    <span class="pill">✨ 100% artesanal</span>
-    <span class="pill">🎁 Pedidos personalizados</span>
+    <span class="pill" id="pill-1">🌸 Hecho con amor</span>
+    <span class="pill" id="pill-2">✨ 100% artesanal</span>
+    <span class="pill" id="pill-3">🎁 Pedidos personalizados</span>
   </div>
 
   <div class="hero-btns">
-    <a href="#productos" class="btn-primary">🍰 Ver la carta</a>
+    <a href="#productos" class="btn-primary" id="hero-btn-carta">🍰 Ver la carta</a>
     <a href="#" class="btn-wa" id="hero-wa-btn">📱 Pedir ahora</a>
   </div>
 
   <div class="hero-scroll">
-    <span>Descubrir</span>
+    <span id="hero-scroll-txt">Descubrir</span>
     <div class="arr">↓</div>
   </div>
 </section>
@@ -619,28 +639,28 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 <div class="stats-bar">
   <div class="stat">
     <div class="stat-num">100%</div>
-    <div class="stat-lbl">Artesanal</div>
+    <div class="stat-lbl" id="stat-1">Artesanal</div>
   </div>
   <div class="stat">
     <div class="stat-num">0</div>
-    <div class="stat-lbl">Preservantes</div>
+    <div class="stat-lbl" id="stat-2">Preservantes</div>
   </div>
   <div class="stat">
     <div class="stat-num">♥</div>
-    <div class="stat-lbl">Hecho con amor</div>
+    <div class="stat-lbl" id="stat-3">Hecho con amor</div>
   </div>
   <div class="stat">
     <div class="stat-num">✦</div>
-    <div class="stat-lbl">Pedido a medida</div>
+    <div class="stat-lbl" id="stat-4">Pedido a medida</div>
   </div>
 </div>
 
 <!-- PRODUCTS -->
 <section id="productos" class="sec">
   <div class="sec-header rv">
-    <div class="sec-tag">🍰 La carta</div>
-    <h2 class="sec-title">NUESTROS PRODUCTOS</h2>
-    <p class="sec-sub">Repostería artesanal elaborada a pedido. Cada pieza es única, hecha con ingredientes frescos y mucho amor.</p>
+    <div class="sec-tag" id="prod-tag">🍰 La carta</div>
+    <h2 class="sec-title" id="prod-title">NUESTROS PRODUCTOS</h2>
+    <p class="sec-sub" id="prod-sub">Repostería artesanal elaborada a pedido. Cada pieza es única, hecha con ingredientes frescos y mucho amor.</p>
   </div>
   <div class="grid" id="products-grid"></div>
   <div class="orn rv" style="margin-top:2rem">❀ ♥ ❀</div>
@@ -650,8 +670,8 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 <section id="avis" class="sec">
   <div class="sec-header rv">
     <div class="sec-tag">📸 Instagram</div>
-    <h2 class="sec-title">SÍGUENOS EN INSTAGRAM</h2>
-    <p class="sec-sub">Descubre nuestras creaciones, sorpresas y novedades. ¡Cada dulce cuenta una historia!</p>
+    <h2 class="sec-title" id="ig-title">SÍGUENOS EN INSTAGRAM</h2>
+    <p class="sec-sub" id="ig-sub">Descubre nuestras creaciones, sorpresas y novedades. ¡Cada dulce cuenta una historia!</p>
   </div>
   <div class="rv" style="text-align:center">
     <a id="ig-cta-btn" href="https://www.instagram.com/petitbonheurb" target="_blank"
@@ -664,9 +684,9 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 <!-- GALLERY -->
 <section id="galeria" class="sec">
   <div class="sec-header rv">
-    <div class="sec-tag">📸 Galería</div>
-    <h2 class="sec-title">NUESTRAS CREACIONES</h2>
-    <p class="sec-sub">Cada pieza es única, hecha con amor y pasión. Descubre algunas de nuestras creaciones más especiales.</p>
+    <div class="sec-tag" id="gal-tag">📸 Galería</div>
+    <h2 class="sec-title" id="gal-title">NUESTRAS CREACIONES</h2>
+    <p class="sec-sub" id="gal-sub">Cada pieza es única, hecha con amor y pasión. Descubre algunas de nuestras creaciones más especiales.</p>
   </div>
   <div class="gallery-grid" id="gallery-grid">
     <div class="gal-empty">📷 Las fotos llegan pronto...</div>
@@ -683,33 +703,33 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 <!-- HOW TO ORDER -->
 <section id="pedidos" class="sec">
   <div class="sec-header rv">
-    <div class="sec-tag">📦 Pedidos</div>
-    <h2 class="sec-title">¿CÓMO PEDIR?</h2>
-    <p class="sec-sub">Simple, rápido y personalizado. Tu pedido especial en 3 pasos.</p>
+    <div class="sec-tag" id="ped-tag">📦 Pedidos</div>
+    <h2 class="sec-title" id="ped-title">¿CÓMO PEDIR?</h2>
+    <p class="sec-sub" id="ped-sub">Simple, rápido y personalizado. Tu pedido especial en 3 pasos.</p>
   </div>
   <div class="steps-grid">
     <div class="step-card rv rv-d1">
       <span class="step-ico">🍰</span>
       <div class="step-num-badge">1</div>
-      <div class="step-title">Elige tu producto</div>
-      <div class="step-desc">Explora la carta y encuentra el dulce perfecto para tu ocasión especial.</div>
+      <div class="step-title" id="step-t1">Elige tu producto</div>
+      <div class="step-desc" id="step-d1">Explora la carta y encuentra el dulce perfecto para tu ocasión especial.</div>
     </div>
     <div class="step-card rv rv-d2">
       <span class="step-ico">💬</span>
       <div class="step-num-badge">2</div>
-      <div class="step-title">Escríbenos los detalles</div>
-      <div class="step-desc">Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.</div>
+      <div class="step-title" id="step-t2">Escríbenos los detalles</div>
+      <div class="step-desc" id="step-d2">Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.</div>
     </div>
     <div class="step-card rv rv-d3">
       <span class="step-ico">✨</span>
       <div class="step-num-badge">3</div>
-      <div class="step-title">¡Listo para ti!</div>
-      <div class="step-desc">Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.</div>
+      <div class="step-title" id="step-t3">¡Listo para ti!</div>
+      <div class="step-desc" id="step-d3">Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.</div>
     </div>
   </div>
   <div class="pedido-cta rv">
     <button class="btn-wa" id="p-wa-btn">📱 Pedir por WhatsApp</button>
-    <a id="p-ig-btn" href="https://www.instagram.com/petitbonheurb" target="_blank" class="btn-primary">📸 Ver en Instagram</a>
+    <a id="p-ig-btn" href="https://www.instagram.com/petitbonheurb" target="_blank" class="btn-primary" id="ped-ig-btn">📸 Ver en Instagram</a>
   </div>
 </section>
 
@@ -723,7 +743,7 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
       </div>
     </div>
     <div class="rv rv-d2">
-      <div class="about-pre">Con amor desde Lima</div>
+      <div class="about-pre" id="about-pre">Con amor desde Lima</div>
       <div class="about-name" id="about-name-txt">PETIT BONHEUR</div>
       <div class="about-sc" id="about-script-txt">by Mila</div>
       <p id="nosotros-sub">· Con amor desde Lima ·</p>
@@ -748,13 +768,13 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
   <div class="footer-logo">PETIT BONHEUR</div>
   <div class="footer-script">by Mila</div>
   <div class="footer-links">
-    <a class="footer-lnk" href="#productos">Carta</a>
-    <a class="footer-lnk" href="#pedidos">Pedidos</a>
-    <a class="footer-lnk" href="#nosotros">Nosotros</a>
+    <a class="footer-lnk" href="#productos" id="ft-carta">Carta</a>
+    <a class="footer-lnk" href="#pedidos" id="ft-pedidos">Pedidos</a>
+    <a class="footer-lnk" href="#nosotros" id="ft-nosotros">Nosotros</a>
     <a class="footer-lnk" id="footer-ig" href="https://www.instagram.com/petitbonheurb" target="_blank">Instagram</a>
   </div>
   <div class="footer-sep"></div>
-  <div class="footer-copy">© 2026 Petit Bonheur by Mila · Repostería artesanal · Lima, Perú</div>
+  <div class="footer-copy" id="footer-copy">© 2026 Petit Bonheur by Mila · Repostería artesanal · Lima, Perú</div>
 </footer>
 
 <!-- FLOATING WHATSAPP -->
@@ -769,11 +789,11 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 <div class="modal-ov" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <button class="mx" onclick="closeModal()">✕</button>
-    <h2>Hacer un pedido</h2>
+    <h2 id="modal-title">Hacer un pedido</h2>
     <div class="modal-p" id="modal-p"></div>
-    <div class="mf"><label>Tu nombre</label><input id="m-nom" placeholder="¿Cómo te llamas?"></div>
-    <div class="mf"><label>¿Cuándo lo necesitas?</label><input id="m-fecha" type="date"></div>
-    <div class="mf"><label>Detalles del pedido</label><textarea id="m-det" placeholder="Sabor, decoración, dedicatoria..."></textarea></div>
+    <div class="mf"><label id="modal-lbl1">Tu nombre</label><input id="m-nom" placeholder="¿Cómo te llamas?"></div>
+    <div class="mf"><label id="modal-lbl2">¿Cuándo lo necesitas?</label><input id="m-fecha" type="date"></div>
+    <div class="mf"><label id="modal-lbl3">Detalles del pedido</label><textarea id="m-det" placeholder="Sabor, decoración, dedicatoria..."></textarea></div>
     <div class="m-acts">
       <button class="bwa" onclick="envWA()">📱 WhatsApp</button>
       <button class="biga" onclick="envIG()">📸 Instagram</button>
@@ -796,6 +816,154 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+/* ===== TRANSLATIONS ===== */
+const TRANS = {
+  es: {
+    loader: 'Cargando...',
+    navCarta: 'Carta', navPedidos: 'Pedidos', navNosotros: 'Nosotros',
+    heroBadge: '✨ Repostería Artesanal · Lima, Perú',
+    heroSub: '· Dulces momentos · Lima, Perú ·',
+    pill1: '🌸 Hecho con amor', pill2: '✨ 100% artesanal', pill3: '🎁 Pedidos personalizados',
+    heroBtnCarta: '🍰 Ver la carta', heroBtnWa: '📱 Pedir ahora', heroScroll: 'Descubrir',
+    stat1: 'Artesanal', stat2: 'Preservantes', stat3: 'Hecho con amor', stat4: 'Pedido a medida',
+    prodTag: '🍰 La carta', prodTitle: 'NUESTROS PRODUCTOS',
+    prodSub: 'Repostería artesanal elaborada a pedido. Cada pieza es única, hecha con ingredientes frescos y mucho amor.',
+    igTitle: 'SÍGUENOS EN INSTAGRAM',
+    igSub: 'Descubre nuestras creaciones, sorpresas y novedades. ¡Cada dulce cuenta una historia!',
+    galTag: '📸 Galería', galTitle: 'NUESTRAS CREACIONES',
+    galSub: 'Cada pieza es única, hecha con amor y pasión. Descubre algunas de nuestras creaciones más especiales.',
+    galEmpty: '📷 Las fotos llegan pronto...',
+    pedTag: '📦 Pedidos', pedTitle: '¿CÓMO PEDIR?',
+    pedSub: 'Simple, rápido y personalizado. Tu pedido especial en 3 pasos.',
+    stepT1: 'Elige tu producto', stepD1: 'Explora la carta y encuentra el dulce perfecto para tu ocasión especial.',
+    stepT2: 'Escríbenos los detalles', stepD2: 'Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.',
+    stepT3: '¡Listo para ti!', stepD3: 'Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.',
+    pedWa: '📱 Pedir por WhatsApp', pedIg: '📸 Ver en Instagram',
+    aboutPre: 'Con amor desde Lima',
+    ftCarta: 'Carta', ftPedidos: 'Pedidos', ftNosotros: 'Nosotros',
+    ftCopy: '© 2026 Petit Bonheur by Mila · Repostería artesanal · Lima, Perú',
+    modalTitle: 'Hacer un pedido',
+    modalLbl1: 'Tu nombre', modalPh1: '¿Cómo te llamas?',
+    modalLbl2: '¿Cuándo lo necesitas?',
+    modalLbl3: 'Detalles del pedido', modalPh3: 'Sabor, decoración, dedicatoria...',
+    cardBtn: 'Pedir →',
+    waMsg: 'Hola Mila! 🌸 Quiero hacer un pedido',
+    waMsgFull: (n,p,pr,f,d) => `Hola Mila! 🌸 Me llamo ${n}.\n\nQuiero pedir: ${p} (${pr})`+(f?`\n📅 Para el: ${f}`:'')+(d?`\n✨ Detalles: ${d}`:'')+'\n\n¡Gracias! 🎂',
+  },
+  fr: {
+    loader: 'Chargement...',
+    navCarta: 'Carte', navPedidos: 'Commandes', navNosotros: 'À propos',
+    heroBadge: '✨ Pâtisserie Artisanale · Lima, Pérou',
+    heroSub: '· Doux moments · Lima, Pérou ·',
+    pill1: '🌸 Fait avec amour', pill2: '✨ 100% artisanal', pill3: '🎁 Commandes personnalisées',
+    heroBtnCarta: '🍰 Voir la carte', heroBtnWa: '📱 Commander', heroScroll: 'Découvrir',
+    stat1: 'Artisanal', stat2: 'Conservateurs', stat3: 'Fait avec amour', stat4: 'Sur mesure',
+    prodTag: '🍰 La carte', prodTitle: 'NOS PRODUITS',
+    prodSub: "Pâtisserie artisanale faite sur commande. Chaque pièce est unique, préparée avec des ingrédients frais et beaucoup d'amour.",
+    igTitle: 'SUIVEZ-NOUS SUR INSTAGRAM',
+    igSub: 'Découvrez nos créations, surprises et nouveautés. Chaque douceur raconte une histoire !',
+    galTag: '📸 Galerie', galTitle: 'NOS CRÉATIONS',
+    galSub: "Chaque pièce est unique, faite avec amour et passion. Découvrez quelques-unes de nos créations les plus spéciales.",
+    galEmpty: '📷 Les photos arrivent bientôt...',
+    pedTag: '📦 Commandes', pedTitle: 'COMMENT COMMANDER ?',
+    pedSub: 'Simple, rapide et personnalisé. Votre commande spéciale en 3 étapes.',
+    stepT1: 'Choisissez votre produit', stepD1: 'Explorez la carte et trouvez la douceur parfaite pour votre occasion spéciale.',
+    stepT2: 'Écrivez-nous les détails', stepD2: "Dites-nous la date, la saveur, la décoration et si vous avez besoin d'une dédicace.",
+    stepT3: "C'est prêt pour vous !", stepD3: 'Mila confirme votre commande et la prépare avec amour. Retrait ou livraison à Lima.',
+    pedWa: '📱 Commander par WhatsApp', pedIg: '📸 Voir sur Instagram',
+    aboutPre: 'Avec amour depuis Lima',
+    ftCarta: 'Carte', ftPedidos: 'Commandes', ftNosotros: 'À propos',
+    ftCopy: '© 2026 Petit Bonheur by Mila · Pâtisserie artisanale · Lima, Pérou',
+    modalTitle: 'Passer une commande',
+    modalLbl1: 'Ton prénom', modalPh1: "Comment tu t'appelles ?",
+    modalLbl2: "Quand en as-tu besoin ?",
+    modalLbl3: 'Détails de la commande', modalPh3: 'Parfum, décoration, dédicace...',
+    cardBtn: 'Commander →',
+    waMsg: 'Bonjour Mila ! 🌸 Je voudrais passer une commande',
+    waMsgFull: (n,p,pr,f,d) => `Bonjour Mila ! 🌸 Je m'appelle ${n}.\n\nJe voudrais commander : ${p} (${pr})`+(f?`\n📅 Pour le : ${f}`:'')+(d?`\n✨ Détails : ${d}`:'')+'\n\nMerci ! 🎂',
+  }
+};
+
+let currentLang = localStorage.getItem('pb-lang') || 'es';
+
+window.setLang = function(lang) {
+  currentLang = lang;
+  localStorage.setItem('pb-lang', lang);
+  const t = TRANS[lang];
+  const g = id => document.getElementById(id);
+
+  // Lang buttons
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  g('lang-'+lang)?.classList.add('active');
+
+  // Nav
+  g('nav-lnk-carta').textContent = t.navCarta;
+  g('nav-lnk-pedidos').textContent = t.navPedidos;
+  g('nav-lnk-nosotros').textContent = t.navNosotros;
+
+  // Hero
+  g('hero-badge').textContent = t.heroBadge;
+  g('hero-sub').textContent = t.heroSub;
+  g('pill-1').textContent = t.pill1;
+  g('pill-2').textContent = t.pill2;
+  g('pill-3').textContent = t.pill3;
+  g('hero-btn-carta').textContent = t.heroBtnCarta;
+  g('hero-wa-btn').textContent = t.heroBtnWa;
+  g('hero-scroll-txt').textContent = t.heroScroll;
+
+  // Stats
+  g('stat-1').textContent = t.stat1;
+  g('stat-2').textContent = t.stat2;
+  g('stat-3').textContent = t.stat3;
+  g('stat-4').textContent = t.stat4;
+
+  // Products
+  g('prod-tag').textContent = t.prodTag;
+  g('prod-title').textContent = t.prodTitle;
+  g('prod-sub').textContent = t.prodSub;
+
+  // Instagram
+  g('ig-title').textContent = t.igTitle;
+  g('ig-sub').textContent = t.igSub;
+
+  // Gallery
+  g('gal-tag').textContent = t.galTag;
+  g('gal-title').textContent = t.galTitle;
+  g('gal-sub').textContent = t.galSub;
+  const galEmpty = document.querySelector('.gal-empty');
+  if(galEmpty) galEmpty.textContent = t.galEmpty;
+
+  // Pedidos
+  g('ped-tag').textContent = t.pedTag;
+  g('ped-title').textContent = t.pedTitle;
+  g('ped-sub').textContent = t.pedSub;
+  g('step-t1').textContent = t.stepT1; g('step-d1').textContent = t.stepD1;
+  g('step-t2').textContent = t.stepT2; g('step-d2').textContent = t.stepD2;
+  g('step-t3').textContent = t.stepT3; g('step-d3').textContent = t.stepD3;
+  g('p-wa-btn').textContent = t.pedWa;
+  g('p-ig-btn').textContent = t.pedIg;
+
+  // About
+  g('about-pre').textContent = t.aboutPre;
+
+  // Footer
+  g('ft-carta').textContent = t.ftCarta;
+  g('ft-pedidos').textContent = t.ftPedidos;
+  g('ft-nosotros').textContent = t.ftNosotros;
+  g('footer-copy').textContent = t.ftCopy;
+
+  // Modal
+  g('modal-title').textContent = t.modalTitle;
+  g('modal-lbl1').textContent = t.modalLbl1;
+  g('m-nom').placeholder = t.modalPh1;
+  g('modal-lbl2').textContent = t.modalLbl2;
+  g('modal-lbl3').textContent = t.modalLbl3;
+  g('m-det').placeholder = t.modalPh3;
+
+  // Re-render product cards to update button text
+  if(cfg.products?.length) renderCards();
+};
 
 /* --- Nav scroll effect --- */
 const nav = document.getElementById('main-nav');
@@ -834,6 +1002,29 @@ let cfg = {
 };
 
 let curP = '', curPr = '';
+
+/* --- Taux de change PEN → EUR (temps réel) --- */
+let eurRate = null;
+async function fetchEurRate() {
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/PEN');
+    const data = await res.json();
+    if(data.rates?.EUR) {
+      eurRate = data.rates.EUR;
+      // Si on est déjà en FR, re-render avec le bon taux
+      if(currentLang === 'fr' && cfg.products?.length) renderCards();
+    }
+  } catch(e) { console.warn('EUR rate unavailable:', e); }
+}
+
+/* --- Convertit un prix soles → euros arrondi au supérieur --- */
+function convertPrice(priceStr) {
+  if(currentLang !== 'fr' || !eurRate) return priceStr;
+  const suffix = (priceStr.match(/\([^)]+\)/) || [''])[0];
+  let base = priceStr.replace('S/.','').replace(suffix,'').trim();
+  base = base.replace(/\d+(\.\d+)?/g, n => Math.ceil(parseFloat(n) * eurRate));
+  return base.trim() + ' €' + (suffix ? ' ' + suffix : '');
+}
 
 /* --- Load from Firestore --- */
 async function loadFromFirestore() {
@@ -951,7 +1142,12 @@ function applyUI() {
   document.getElementById('p-ig-btn').href = igUrl;
   document.getElementById('footer-ig').href = igUrl;
 
-  // Render product cards
+  renderCards();
+  setLang(currentLang);
+}
+
+function renderCards() {
+  const btnTxt = TRANS[currentLang].cardBtn;
   document.getElementById('products-grid').innerHTML = cfg.products.map((p, i) => `
     <div class="card rv rv-d${(i % 3) + 1}" onclick="openModal(${i})">
       ${i === 0 ? '<div class="card-badge">✦ Especial</div>' : ''}
@@ -962,36 +1158,31 @@ function applyUI() {
       <div class="card-body">
         <div class="card-tag">${p.tag}</div>
         <div class="card-name">${p.name}</div>
-
         <div class="card-desc">${p.desc}</div>
         <div class="card-foot">
-          <span class="card-price">${p.price}</span>
-          <button class="card-btn" onclick="event.stopPropagation();openModal(${i})">Pedir →</button>
+          <span class="card-price">${convertPrice(p.price)}</span>
+          <button class="card-btn" onclick="event.stopPropagation();openModal(${i})">${btnTxt}</button>
         </div>
       </div>
     </div>`).join('');
-
   initReveal();
 }
 
 /* --- Modal --- */
 window.openModal = function(i) {
   const p = cfg.products[i];
-  curP = p.name; curPr = p.price;
-  document.getElementById('modal-p').textContent = p.name + ' — ' + p.price;
+  curP = p.name; curPr = convertPrice(p.price);
+  document.getElementById('modal-p').textContent = p.name + ' — ' + curPr;
   ['m-nom','m-fecha','m-det'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('modal').classList.add('open');
 };
 window.closeModal = function() { document.getElementById('modal').classList.remove('open'); };
 
 function buildMsg() {
-  const n = document.getElementById('m-nom').value || '(sin nombre)';
+  const n = document.getElementById('m-nom').value || '?';
   const f = document.getElementById('m-fecha').value;
   const d = document.getElementById('m-det').value;
-  let msg = 'Hola Mila! 🌸 Me llamo ' + n + '.\n\nQuiero pedir: ' + curP + ' (' + curPr + ')';
-  if(f) msg += '\n📅 Para el: ' + f;
-  if(d) msg += '\n✨ Detalles: ' + d;
-  return msg + '\n\n¡Gracias! 🎂';
+  return TRANS[currentLang].waMsgFull(n, curP, curPr, f, d);
 }
 window.envWA = function() {
   window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(buildMsg()), '_blank');
@@ -1002,6 +1193,7 @@ window.envIG = function() {
   closeModal();
 };
 
+fetchEurRate();
 loadFromFirestore();
 </script>
 </body>
