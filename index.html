@@ -2,762 +2,782 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Repostería artesanal en Lima. Tortas personalizadas, cupcakes, galletas y más. Hecho con amor por Mila.">
-<title>Petit Bonheur by Mila — Repostería Artesanal · Lima</title>
+<title>Petit Bonheur</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap">
 <style>
-/* ===== RESET ===== */
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --choco:#3d1f18;--choco2:#6b3829;--choco3:#2a1210;
-  --rose:#e8b4b8;--rose2:#d4959a;--rose3:#c9888e;--rose4:#b8747a;
-  --pale:#faf1f2;--pale2:#f5e8ea;--pale3:#fdf6f7;
-  --muted:#a07878;
-  --shadow-sm:0 4px 20px rgba(61,31,24,.07);
-  --shadow-md:0 12px 40px rgba(61,31,24,.11);
-  --shadow-lg:0 24px 60px rgba(61,31,24,.17);
-  --r:20px;--rs:12px
+/* ── TOKENS ── */
+:root {
+  /* Layout: mobile-first single column, catalog with sticky filter strip */
+  --bg:     #FDF8F5;
+  --bg2:    #FFF0F2;
+  --fg:     #261512;
+  --fg2:    #7A4A42;
+  --muted:  #A87A72;
+  --border: rgba(200,130,130,.18);
+  --rose:   #D4879A;
+  --roseli: #EFC0CB;
+  --cocoa:  #2C1A14;
+  --cocoa2: #5C2E22;
+  --white:  #FFFFFF;
+  --green:  #22C55E;
+  --r-sm:   10px;
+  --r:      16px;
+  --r-lg:   24px;
+  --sh-sm:  0 2px 12px rgba(44,26,20,.07);
+  --sh:     0 8px 32px rgba(44,26,20,.11);
+  --sh-lg:  0 20px 60px rgba(44,26,20,.16);
+  --ff-d:   'Playfair Display', Georgia, serif;
+  --ff-b:   'Inter', system-ui, sans-serif;
 }
-html{scroll-behavior:smooth}
-body{background:var(--pale);font-family:'Inter',sans-serif;color:var(--choco);overflow-x:hidden}
-
-/* ===== LOADER ===== */
-#app-loader{
-  position:fixed;inset:0;
-  background:linear-gradient(160deg,#fdf4f5,#fffbfb,#fceef0);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  z-index:9999;gap:18px;transition:opacity .6s ease
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:     #1C0E0A;
+    --bg2:    #251511;
+    --fg:     #F5EAE8;
+    --fg2:    #D4998E;
+    --muted:  #9A6E66;
+    --border: rgba(212,135,154,.14);
+    --rose:   #C0607A;
+    --roseli: #8A3A50;
+    --cocoa:  #F0D8D2;
+    --cocoa2: #E0B0A8;
+    --white:  #2A1612;
+    color-scheme: dark;
+  }
 }
-#app-loader.hide{opacity:0;pointer-events:none}
-.l-logo{font-size:58px;animation:lpulse 2s ease-in-out infinite}
-@keyframes lpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.l-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--choco);letter-spacing:.2em;text-transform:uppercase}
-.l-sub{font-size:11px;color:var(--muted);letter-spacing:.15em}
-.spinner{width:32px;height:32px;border:2.5px solid var(--pale2);border-top-color:var(--rose3);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ===== TOAST ===== */
-#toast{
-  position:fixed;bottom:24px;left:50%;
-  transform:translateX(-50%) translateY(80px);
-  background:var(--choco);color:#fff;padding:12px 22px;
-  border-radius:50px;font-size:13px;font-weight:500;
-  z-index:1000;transition:transform .3s ease;
-  pointer-events:none;white-space:nowrap;box-shadow:var(--shadow-md)
-}
-#toast.show{transform:translateX(-50%) translateY(0)}
-
-/* ===== NAV ===== */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:0 2rem;height:70px;
-  display:flex;align-items:center;justify-content:space-between;
-  transition:all .35s ease
-}
-nav.scrolled{
-  background:rgba(255,255,255,.93);
-  backdrop-filter:blur(24px);
-  border-bottom:1px solid rgba(232,180,184,.25);
-  box-shadow:var(--shadow-sm)
-}
-.nav-left{display:flex;align-items:center;gap:12px;text-decoration:none}
-.nav-logo-c{
-  width:42px;height:42px;border-radius:50%;
-  border:2px solid var(--rose);overflow:hidden;
-  background:var(--pale2);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;transition:transform .3s
-}
-.nav-left:hover .nav-logo-c{transform:rotate(5deg) scale(1.05)}
-#nav-logo-img{width:42px;height:42px;object-fit:cover;display:none}
-#nav-logo-fb{font-size:20px}
-.nav-brand .big{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;letter-spacing:.15em;color:var(--choco);text-transform:uppercase}
-.nav-brand .sc{font-family:'Dancing Script',cursive;font-size:12px;color:var(--rose3)}
-.nav-links{display:flex;align-items:center;gap:4px}
-.nlink{
-  background:none;border:none;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:11px;font-weight:500;
-  letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);padding:7px 14px;border-radius:50px;
-  transition:all .2s;text-decoration:none
-}
-.nlink:hover{background:var(--pale2);color:var(--choco)}
-.nav-cta{
-  background:var(--choco);color:#fff;
-  border:none;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:11px;font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;
-  padding:9px 20px;border-radius:50px;
-  transition:all .25s;text-decoration:none;margin-left:8px
-}
-.nav-cta:hover{background:var(--choco2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(61,31,24,.2)}
-
-/* ===== HERO ===== */
-#hero{
-  min-height:100vh;
-  background:linear-gradient(160deg,#fdf4f5 0%,#fffbfb 45%,#fceef0 100%);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;position:relative;overflow:hidden;
-  padding:100px 2rem 80px
-}
-.h-blob1{
-  position:absolute;top:-130px;right:-130px;
-  width:520px;height:520px;
-  background:radial-gradient(circle,rgba(232,180,184,.38),transparent 68%);
-  border-radius:50%;pointer-events:none;
-  animation:bfloat 9s ease-in-out infinite
-}
-.h-blob2{
-  position:absolute;bottom:-110px;left:-90px;
-  width:440px;height:440px;
-  background:radial-gradient(circle,rgba(201,136,142,.22),transparent 68%);
-  border-radius:50%;pointer-events:none;
-  animation:bfloat 11s ease-in-out infinite reverse
-}
-.h-blob3{
-  position:absolute;top:30%;left:-60px;
-  width:200px;height:200px;
-  background:radial-gradient(circle,rgba(232,180,184,.15),transparent 70%);
-  border-radius:50%;pointer-events:none;
-  animation:bfloat 7s ease-in-out infinite 2s
-}
-@keyframes bfloat{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-15px)}}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:#fff;border:1px solid var(--rose);
-  padding:6px 18px;border-radius:50px;
-  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--rose4);margin-bottom:2rem;
-  box-shadow:var(--shadow-sm);position:relative;z-index:1
-}
-.hero-logo-wrap{
-  width:165px;height:165px;border-radius:50%;
-  border:3px solid var(--rose);background:#fff;
-  margin:0 auto 2rem;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 0 10px rgba(232,180,184,.18),var(--shadow-lg);
-  position:relative;z-index:1;
-  animation:imgfloat 7s ease-in-out infinite
-}
-@keyframes imgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-#hero-logo-img{width:100%;height:100%;object-fit:cover;display:none}
-#hero-logo-fb{font-size:72px}
-.hero-h1{
-  font-family:'Cormorant Garamond',serif;font-weight:600;
-  font-size:clamp(40px,7vw,70px);
-  letter-spacing:.2em;color:var(--choco);
-  line-height:.9;text-transform:uppercase;
-  position:relative;z-index:1
-}
-.hero-sc{
-  font-family:'Dancing Script',cursive;
-  font-size:clamp(26px,5vw,44px);
-  color:var(--rose3);display:block;
-  margin:10px 0 18px;position:relative;z-index:1
-}
-.hero-div{
-  display:flex;align-items:center;justify-content:center;
-  gap:14px;color:var(--rose);margin-bottom:12px;
-  position:relative;z-index:1
-}
-.hero-div::before,.hero-div::after{content:'';display:block;width:55px;height:.5px;background:var(--rose)}
-.hero-sub{
-  font-size:11px;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:2.2rem;
-  position:relative;z-index:1
-}
-.hero-pills{
-  display:flex;justify-content:center;
-  gap:8px;flex-wrap:wrap;
-  margin-bottom:2.5rem;position:relative;z-index:1
-}
-.pill{
-  background:#fff;border:1px solid var(--rose);
-  color:var(--rose4);font-size:11px;
-  padding:6px 16px;border-radius:50px;
-  box-shadow:var(--shadow-sm)
-}
-.hero-btns{
-  display:flex;gap:12px;flex-wrap:wrap;
-  justify-content:center;position:relative;z-index:1
-}
-.btn-primary{
-  background:var(--choco);color:#fff;border:none;cursor:pointer;
-  padding:14px 30px;border-radius:50px;
-  font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
-  letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
-  transition:all .25s;box-shadow:0 8px 24px rgba(61,31,24,.22)
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(61,31,24,.3)}
-.btn-wa{
-  background:#25D366;color:#fff;border:none;cursor:pointer;
-  padding:14px 26px;border-radius:50px;
-  font-family:'Inter',sans-serif;font-size:12px;font-weight:600;
-  letter-spacing:.06em;text-decoration:none;
-  display:inline-flex;align-items:center;gap:8px;
-  transition:all .25s;box-shadow:0 8px 24px rgba(37,211,102,.28)
-}
-.btn-wa:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(37,211,102,.38)}
-.hero-scroll{
-  position:absolute;bottom:30px;left:50%;
-  transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;
-  gap:5px;animation:sbounce 2.5s ease-in-out infinite
-}
-@keyframes sbounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
-.hero-scroll span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.hero-scroll .arr{font-size:18px;color:var(--rose3)}
-
-/* ===== STATS BAR ===== */
-.stats-bar{
-  background:var(--choco);
-  padding:1.6rem 2rem;
-  display:flex;align-items:center;justify-content:center;
-  gap:0;flex-wrap:wrap
-}
-.stat{display:flex;flex-direction:column;align-items:center;padding:0 2.5rem;position:relative}
-.stat:not(:last-child)::after{
-  content:'';position:absolute;right:0;top:50%;
-  transform:translateY(-50%);
-  height:28px;width:1px;background:rgba(232,180,184,.25)
-}
-.stat-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--rose);line-height:1}
-.stat-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.52);margin-top:4px}
-
-/* ===== SECTION BASE ===== */
-.sec{padding:5.5rem 1.5rem}
-.sec-header{text-align:center;margin-bottom:3.5rem}
-.sec-tag{display:inline-block;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose4);margin-bottom:10px}
-.sec-title{
-  font-family:'Cormorant Garamond',serif;font-weight:600;
-  font-size:clamp(26px,4vw,36px);
-  letter-spacing:.12em;color:var(--choco);
-  margin-bottom:10px;text-transform:uppercase
-}
-.sec-sub{font-size:13.5px;color:var(--muted);font-weight:300;max-width:460px;margin:0 auto;line-height:1.75}
-
-/* ===== PRODUCTS ===== */
-#productos{background:var(--pale)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-@media(max-width:1000px) and (min-width:701px){.grid{grid-template-columns:repeat(2,1fr)}}
-.card{
-  background:#fff;border-radius:var(--r);overflow:hidden;cursor:pointer;
-  transition:transform .35s cubic-bezier(.25,.46,.45,.94),box-shadow .35s ease;
-  border:1px solid rgba(232,180,184,.15);
-  display:flex;flex-direction:column;
-  box-shadow:var(--shadow-sm);position:relative
-}
-.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
-.card-badge{
-  position:absolute;top:14px;left:14px;z-index:2;
-  background:var(--choco);color:#fff;
-  font-size:9px;letter-spacing:.1em;text-transform:uppercase;
-  padding:5px 13px;border-radius:50px;font-weight:600
-}
-.card-photo{
-  height:210px;position:relative;overflow:hidden;
-  background:var(--pale2);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0
-}
-.card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94);display:block}
-.card:hover .card-photo img{transform:scale(1.08)}
-.cpo{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(61,31,24,.38) 0%,transparent 52%);
-  pointer-events:none;opacity:0;transition:opacity .35s
-}
-.card:hover .cpo{opacity:1}
-.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.card-tag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose3);font-weight:500;margin-bottom:6px}
-.card-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:var(--choco);margin-bottom:5px;line-height:1.2}
-.card-stars{color:#f4a261;font-size:12px;margin-bottom:8px;letter-spacing:2px}
-.card-desc{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:16px;font-weight:300;flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid var(--pale2)}
-.card-price{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--choco2);font-weight:600}
-.card-btn{
-  background:var(--choco);color:#fff;border:none;cursor:pointer;
-  font-family:'Inter',sans-serif;font-size:10px;font-weight:600;
-  padding:9px 18px;border-radius:50px;letter-spacing:.08em;
-  transition:all .2s;text-transform:uppercase
-}
-.card-btn:hover{background:var(--choco2)}
-.orn{text-align:center;font-size:16px;letter-spacing:14px;color:var(--rose);opacity:.4;padding:1rem 0}
-
-/* ===== TESTIMONIALS ===== */
-#avis{background:linear-gradient(150deg,var(--choco) 0%,#2a1210 100%);color:#fff}
-#avis .sec-tag{color:var(--rose)}
-#avis .sec-title{color:#fff}
-#avis .sec-sub{color:rgba(255,255,255,.52)}
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto}
-@media(max-width:700px){.testi-grid{grid-template-columns:1fr}}
-@media(max-width:900px) and (min-width:701px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
-.testi-card{
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(232,180,184,.2);
-  border-radius:var(--r);padding:1.8rem;
-  backdrop-filter:blur(10px);
-  transition:transform .3s,background .3s
-}
-.testi-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.12)}
-.testi-stars{color:#f4a261;font-size:13px;margin-bottom:12px;letter-spacing:3px}
-.testi-text{font-size:14px;line-height:1.8;color:rgba(255,255,255,.82);font-style:italic;font-weight:300;margin-bottom:16px}
-.testi-author{font-size:12px;font-weight:600;color:var(--rose);letter-spacing:.04em}
-.testi-role{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px}
-
-/* ===== HOW TO ORDER ===== */
-#pedidos{background:var(--pale3)}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:820px;margin:0 auto 3rem}
-@media(max-width:700px){.steps-grid{grid-template-columns:1fr}}
-.step-card{
-  background:#fff;border-radius:var(--r);
-  padding:2rem 1.5rem;text-align:center;
-  border:1px solid rgba(232,180,184,.2);
-  box-shadow:var(--shadow-sm);
-  transition:transform .3s,box-shadow .3s
-}
-.step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.step-ico{font-size:32px;margin-bottom:12px;display:block}
-.step-num-badge{
-  width:36px;height:36px;background:var(--pale2);
-  border:1.5px solid var(--rose);border-radius:50%;
-  margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
-  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;color:var(--choco)
-}
-.step-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;color:var(--choco);margin-bottom:8px}
-.step-desc{font-size:13px;color:var(--muted);font-weight:300;line-height:1.65}
-.pedido-cta{text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-
-/* ===== ABOUT ===== */
-#nosotros{background:#fff}
-.about-inner{
-  max-width:820px;margin:0 auto;
-  display:grid;grid-template-columns:240px 1fr;
-  gap:3.5rem;align-items:center
-}
-@media(max-width:700px){.about-inner{grid-template-columns:1fr;text-align:center}}
-.about-logo{
-  width:220px;height:220px;border-radius:50%;
-  border:3px solid var(--rose);background:#fff;
-  overflow:hidden;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 0 8px rgba(232,180,184,.18),var(--shadow-lg);
-  margin:0 auto;position:relative
-}
-#about-logo-img{width:100%;height:100%;object-fit:contain;padding:8px;display:none;flex-shrink:0;background:#fff}
-#about-logo-fb{font-size:78px}
-.about-pre{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose4);margin-bottom:8px}
-.about-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;letter-spacing:.14em;color:var(--choco);text-transform:uppercase;line-height:1}
-.about-sc{font-family:'Dancing Script',cursive;font-size:24px;color:var(--rose3);margin-bottom:.4rem}
-#nosotros-sub{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:1.2rem}
-#about-bio{font-size:14px;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:1.4rem}
-.about-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
-@media(max-width:700px){.about-tags{justify-content:center}}
-.atag{font-size:11px;color:var(--choco);padding:5px 14px;border-radius:50px;border:1px solid var(--rose);background:var(--pale2)}
-.alinks{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:700px){.alinks{justify-content:center}}
-.alink{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:10px 20px;border-radius:50px;
-  font-size:12px;font-weight:600;
-  text-decoration:none;transition:opacity .2s,transform .2s
-}
-.alink:hover{opacity:.85;transform:translateY(-1px)}
-.alink-ig{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);color:#fff}
-.alink-wa{background:#25D366;color:#fff}
-.alink-loc{background:var(--pale2);color:var(--choco);border:1px solid var(--rose)}
-
-/* ===== FOOTER ===== */
-footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
-.footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.2em;color:#fff;text-transform:uppercase}
-.footer-script{font-family:'Dancing Script',cursive;font-size:15px;color:var(--rose3);margin-bottom:1.2rem}
-.footer-links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem}
-.footer-lnk{
-  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(255,255,255,.42);text-decoration:none;
-  padding:4px 12px;border-radius:50px;transition:color .2s;
-  cursor:pointer;background:none;border:none;
-  font-family:'Inter',sans-serif
-}
-.footer-lnk:hover{color:var(--rose)}
-.footer-sep{width:50px;height:.5px;background:rgba(232,180,184,.25);margin:1.2rem auto}
-.footer-copy{font-size:11px;color:rgba(255,255,255,.26);letter-spacing:.05em}
-
-/* ===== FLOATING WA ===== */
-#float-wa{
-  position:fixed;bottom:28px;right:28px;z-index:200;
-  width:60px;height:60px;border-radius:50%;
-  background:#25D366;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 32px rgba(37,211,102,.42);
-  text-decoration:none;
-  transition:transform .3s cubic-bezier(.25,.46,.45,.94),box-shadow .3s;
-  animation:wain .5s ease 1.2s both
-}
-#float-wa:hover{transform:scale(1.12);box-shadow:0 14px 44px rgba(37,211,102,.55)}
-@keyframes wain{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
-#float-wa svg{width:28px;height:28px;fill:#fff}
-.wa-pulse{
-  position:absolute;inset:-5px;
-  border:2px solid rgba(37,211,102,.45);
-  border-radius:50%;
-  animation:wapulse 2.2s ease-out infinite
-}
-@keyframes wapulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
-
-/* ===== MODAL ===== */
-.modal-ov{
-  display:none;position:fixed;inset:0;
-  background:rgba(40,10,8,.5);
-  backdrop-filter:blur(10px);
-  z-index:300;align-items:center;justify-content:center
-}
-.modal-ov.open{display:flex}
-.modal{
-  background:#fff;border-radius:24px;
-  padding:2.2rem;width:94%;max-width:440px;
-  box-shadow:0 40px 100px rgba(61,31,24,.25);
-  position:relative;animation:mIn .3s cubic-bezier(.25,.46,.45,.94)
-}
-@keyframes mIn{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-.mx{
-  position:absolute;top:14px;right:14px;
-  background:var(--pale2);border:none;cursor:pointer;
-  width:32px;height:32px;border-radius:50%;
-  font-size:14px;color:var(--choco);
-  display:flex;align-items:center;justify-content:center;
-  transition:background .2s
-}
-.mx:hover{background:var(--pale)}
-.modal h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;color:var(--choco);margin-bottom:2px}
-.modal-p{font-family:'Dancing Script',cursive;font-size:17px;color:var(--rose3);margin-bottom:1.4rem}
-.mf{margin-bottom:12px}
-.mf label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.mf input,.mf textarea{
-  width:100%;padding:11px 14px;
-  border:1.5px solid var(--pale2);border-radius:var(--rs);
-  font-family:'Inter',sans-serif;font-size:14px;color:var(--choco);
-  outline:none;background:var(--pale3);transition:border .2s
-}
-.mf input:focus,.mf textarea:focus{border-color:var(--rose3)}
-.mf textarea{height:75px;resize:none}
-.m-acts{display:flex;gap:10px;margin-top:1.4rem}
-.bwa{
-  flex:1;padding:13px;background:#25D366;color:#fff;border:none;
-  border-radius:14px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
-  transition:opacity .2s
-}
-.bwa:hover{opacity:.85}
-.biga{
-  flex:1;padding:13px;
-  background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
-  color:#fff;border:none;border-radius:14px;
-  font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
-  transition:opacity .2s
-}
-.biga:hover{opacity:.85}
-
-/* ===== GALLERY ===== */
-#galeria{background:var(--pale3)}
-.gallery-grid{
-  columns:3;column-gap:16px;
-  max-width:1000px;margin:0 auto
-}
-@media(max-width:700px){.gallery-grid{columns:2}}
-@media(max-width:420px){.gallery-grid{columns:1}}
-.gal-item{
-  break-inside:avoid;
-  margin-bottom:16px;
-  border-radius:14px;overflow:hidden;
-  position:relative;cursor:pointer;
-  background:var(--pale2);
-  box-shadow:var(--shadow-sm);
-  transition:transform .3s,box-shadow .3s
-}
-.gal-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.gal-item img{width:100%;display:block;transition:transform .5s}
-.gal-item:hover img{transform:scale(1.04)}
-.gal-item-caption{
-  position:absolute;bottom:0;left:0;right:0;
-  background:linear-gradient(to top,rgba(61,31,24,.7),transparent);
-  color:#fff;font-size:11px;letter-spacing:.06em;
-  padding:20px 12px 10px;
-  opacity:0;transition:opacity .3s
-}
-.gal-item:hover .gal-item-caption{opacity:1}
-.gal-empty{
-  text-align:center;padding:3rem;color:var(--muted);
-  font-size:13px;grid-column:1/-1
+:root[data-theme="dark"] {
+  --bg:     #1C0E0A;
+  --bg2:    #251511;
+  --fg:     #F5EAE8;
+  --fg2:    #D4998E;
+  --muted:  #9A6E66;
+  --border: rgba(212,135,154,.14);
+  --rose:   #C0607A;
+  --roseli: #8A3A50;
+  --cocoa:  #F0D8D2;
+  --cocoa2: #E0B0A8;
+  --white:  #2A1612;
+  color-scheme: dark;
 }
 
-/* LIGHTBOX */
-#lightbox{
-  display:none;position:fixed;inset:0;
-  background:rgba(20,5,3,.9);
-  backdrop-filter:blur(12px);
-  z-index:500;
-  align-items:center;justify-content:center;
-  cursor:zoom-out
+/* ── RESET ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box }
+html { scroll-behavior: smooth; height: 100% }
+body {
+  font-family: var(--ff-b);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
 }
-#lightbox.open{display:flex}
-#lightbox img{
-  max-width:90vw;max-height:88vh;
-  border-radius:12px;object-fit:contain;
-  box-shadow:0 24px 80px rgba(0,0,0,.5);
-  cursor:default
-}
-#lb-caption{
-  position:absolute;bottom:24px;left:50%;
-  transform:translateX(-50%);
-  color:rgba(255,255,255,.7);font-size:13px;
-  letter-spacing:.06em;text-align:center
-}
-#lb-close{
-  position:absolute;top:20px;right:24px;
-  background:rgba(255,255,255,.15);border:none;
-  color:#fff;width:36px;height:36px;border-radius:50%;
-  font-size:16px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .2s
-}
-#lb-close:hover{background:rgba(255,255,255,.25)}
 
-/* ===== SCROLL REVEAL ===== */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.rv.vis{opacity:1;transform:none}
-.rv-d1{transition-delay:.08s}
-.rv-d2{transition-delay:.16s}
-.rv-d3{transition-delay:.24s}
-
-/* ===== LANG SWITCHER ===== */
-.lang-sw{display:flex;align-items:center;gap:6px;margin-left:12px}
-.lang-btn{
-  background:none;border:2px solid transparent;
-  cursor:pointer;border-radius:8px;padding:3px 5px;
-  transition:all .2s;opacity:.45;line-height:1;
-  display:flex;align-items:center;justify-content:center
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  transition: opacity .5s ease;
 }
-.lang-btn img{width:26px;height:18px;border-radius:3px;display:block;object-fit:cover}
-.lang-btn:hover{opacity:.8;background:var(--pale2)}
-.lang-btn.active{opacity:1;border-color:var(--rose);background:var(--pale2)}
+#loader.hide { opacity: 0; pointer-events: none }
+.l-logo { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 2px solid var(--roseli); box-shadow: var(--sh) }
+.l-logo img { width: 100%; height: 100%; object-fit: cover }
+.l-title { font-family: var(--ff-d); font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg) }
+.l-spin { width: 28px; height: 28px; border: 2.5px solid var(--border); border-top-color: var(--rose); border-radius: 50%; animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
 
-@media(max-width:600px){
-  nav{padding:0 1rem}
-  .nav-links .nlink{display:none}
-  .stat{padding:0 1.2rem}
-  .about-logo{width:180px;height:180px}
-  #about-logo-img{width:230px;height:230px}
-  .hero-btns{flex-direction:column;align-items:center;width:100%}
-  .btn-primary,.btn-wa{justify-content:center;width:100%;max-width:280px}
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--cocoa); color: var(--bg);
+  padding: 10px 22px; border-radius: 50px; font-size: 13px; font-weight: 500;
+  z-index: 800; opacity: 0; transition: opacity .3s, transform .3s;
+  pointer-events: none; white-space: nowrap; box-shadow: var(--sh)
 }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0) }
+
+/* ── NAV ── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px; padding: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .3s, box-shadow .3s;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+#nav::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--bg); opacity: 0;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  transition: opacity .3s; pointer-events: none;
+}
+#nav.scrolled::before { opacity: .95 }
+.nav-inner {
+  width: 100%; max-width: 1140px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  position: relative; z-index: 1;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: inherit;
+}
+.nav-logo-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  overflow: hidden; border: 1.5px solid var(--roseli);
+  flex-shrink: 0; background: var(--bg2);
+}
+.nav-logo-ring img { width: 100%; height: 100%; object-fit: cover }
+.nav-name { font-family: var(--ff-d); font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; line-height: 1.1 }
+.nav-sub { font-size: 10px; color: var(--muted); letter-spacing: .08em }
+.nav-right { display: flex; align-items: center; gap: 8px }
+.lang-sw { display: flex; align-items: center; gap: 4px }
+.lang-btn {
+  background: none; border: 1.5px solid transparent; cursor: pointer;
+  border-radius: 7px; padding: 2px 4px; opacity: .45;
+  line-height: 1; display: flex; align-items: center; transition: all .2s
+}
+.lang-btn img { width: 24px; height: 16px; border-radius: 2px; object-fit: cover; display: block }
+.lang-btn.active { opacity: 1; border-color: var(--roseli); background: var(--bg2) }
+.nav-wa {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--green); color: #fff; border: none; cursor: pointer;
+  padding: 8px 16px; border-radius: 50px; font-size: 12px; font-weight: 600;
+  text-decoration: none; transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(34,197,94,.3)
+}
+.nav-wa:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(34,197,94,.4) }
+@media (max-width: 540px) { .nav-wa span.txt { display: none } }
+
+/* ── HERO ── */
+#hero {
+  min-height: min(55svh, 420px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; position: relative; overflow: hidden;
+  padding: calc(60px + env(safe-area-inset-top, 0px) + 1.5rem) max(16px, env(safe-area-inset-left, 0px)) 2rem max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(170deg, var(--bg) 0%, var(--bg2) 100%);
+}
+.hero-deco {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, var(--roseli), transparent 68%);
+  opacity: .35; animation: bfloat 10s ease-in-out infinite;
+}
+.hero-deco.d1 { width: 420px; height: 420px; top: -140px; right: -100px; animation-delay: 0s }
+.hero-deco.d2 { width: 320px; height: 320px; bottom: -100px; left: -80px; animation-delay: -4s; animation-direction: reverse }
+@keyframes bfloat { 0%,100% { transform: translate(0,0) } 50% { transform: translate(12px,-14px) } }
+
+.hero-logo {
+  width: 90px; height: 90px; border-radius: 50%;
+  border: 2.5px solid var(--roseli); background: var(--white);
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 7px rgba(212,135,154,.12), var(--sh-lg);
+  position: relative; z-index: 1; margin-bottom: 1rem;
+  animation: heroFloat 7s ease-in-out infinite;
+}
+.hero-logo img { width: 100%; height: 100%; object-fit: cover }
+@keyframes heroFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: .9rem; position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 10px
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; width: 32px; height: .5px; background: var(--roseli)
+}
+h1.hero-h1 {
+  font-family: var(--ff-d); font-weight: 700;
+  font-size: clamp(32px, 8vw, 60px);
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--fg); line-height: .95;
+  position: relative; z-index: 1; text-wrap: balance;
+}
+.hero-script {
+  font-family: var(--ff-d); font-style: italic;
+  font-size: clamp(16px, 4vw, 26px);
+  color: var(--rose); display: block;
+  margin: .4rem 0 1.6rem; position: relative; z-index: 1;
+}
+.hero-tags { display: none }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1 }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cocoa); color: var(--bg);
+  padding: 14px 28px; border-radius: 50px;
+  font-size: 13px; font-weight: 600; letter-spacing: .05em;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 28px rgba(44,26,20,.22);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(44,26,20,.3) }
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green); color: #fff;
+  padding: 14px 24px; border-radius: 50px;
+  font-size: 13px; font-weight: 600; letter-spacing: .05em;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 8px 24px rgba(34,197,94,.28);
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(34,197,94,.38) }
+
+.hero-scroll {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  animation: bounce 2.5s ease-in-out infinite; cursor: pointer;
+}
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0) } 50% { transform: translateX(-50%) translateY(-6px) } }
+.hero-scroll span { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted) }
+.hero-arr { font-size: 20px; color: var(--rose) }
+
+/* ── STRIP ── */
+.strip {
+  background: var(--cocoa);
+  padding-block: 1.4rem;
+  display: flex; justify-content: center; align-items: center;
+  gap: 0; flex-wrap: wrap;
+  overflow: hidden;
+}
+.strip-inner { display: flex; align-items: center; gap: 0 }
+.strip-item { display: flex; flex-direction: column; align-items: center; padding: 0 2rem; position: relative }
+.strip-item:not(:last-child)::after {
+  content: ''; position: absolute; right: 0; top: 50%;
+  transform: translateY(-50%); height: 24px; width: 1px; background: rgba(239,192,203,.2)
+}
+.strip-num { font-family: var(--ff-d); font-size: 24px; color: var(--roseli); line-height: 1 }
+.strip-lbl { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.46); margin-top: 3px }
+@media (max-width: 480px) {
+  .strip-item { padding: 0 1.2rem }
+  .strip-num { font-size: 20px }
+}
+
+/* ── SECTION BASE ── */
+.sec { padding-block: 3rem }
+.sec-inner { max-width: 1140px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)) }
+.sec-hd { text-align: center; margin-bottom: 1.8rem }
+.sec-eyebrow { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--rose); display: block; margin-bottom: .6rem }
+.sec-title { font-family: var(--ff-d); font-size: clamp(22px, 4vw, 32px); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); text-wrap: balance }
+.sec-sub { font-size: 13.5px; color: var(--muted); font-weight: 300; max-width: 420px; margin: .7rem auto 0; line-height: 1.8 }
+
+/* ── PRICING TABLE ── */
+.price-info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,280px),1fr)); gap: 16px;
+  margin-bottom: .5rem;
+}
+.price-box {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden; box-shadow: var(--sh-sm);
+}
+.price-box-title {
+  font-family: var(--ff-d); font-size: 13px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--white); background: var(--cocoa2);
+  padding: 10px 16px; text-align: center;
+}
+.price-rows { padding: 8px 16px 12px }
+.price-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
+}
+.price-row:last-child { border-bottom: none }
+.price-row strong { color: var(--rose); font-weight: 700 }
+.price-row.price-note { background: none }
+.price-row.price-note span { color: var(--muted); font-style: italic; font-size: 12px }
+.price-row.price-note strong { font-size: 12px }
+
+/* ── CATALOG ── */
+#catalog { background: var(--bg) }
+.cat-filter-wrap {
+  position: sticky; top: calc(60px + env(safe-area-inset-top, 0px)); z-index: 90;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.cat-filter-inner {
+  max-width: 1140px; margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+.cat-chips {
+  display: flex; gap: 8px; overflow-x: auto; padding-block: .85rem;
+  scrollbar-width: none;
+}
+.cat-chips::-webkit-scrollbar { display: none }
+.cat-chip {
+  flex-shrink: 0; padding: 7px 18px; border-radius: 50px;
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  border: 1.5px solid var(--border); background: none;
+  color: var(--fg2); font-family: var(--ff-b);
+  transition: all .2s; white-space: nowrap; min-height: 36px;
+}
+.cat-chip.active { background: var(--cocoa); color: var(--bg); border-color: var(--cocoa) }
+.cat-chip:hover:not(.active) { border-color: var(--rose); color: var(--rose) }
+
+.cat-tabs-wrap {
+  position: sticky; top: 56px; z-index: 9;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  padding-block: .6rem;
+}
+.cat-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  padding-inline: max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  max-width: 600px; margin: 0 auto;
+}
+.cat-tab {
+  flex-shrink: 0; padding: 7px 14px; border-radius: 50px;
+  background: var(--bg2); border: 1.5px solid var(--border);
+  font-family: var(--ff-d); font-size: 11px; font-weight: 600;
+  letter-spacing: .04em; cursor: pointer; color: var(--fg);
+  transition: all .2s;
+}
+.cat-tab.active { background: var(--cocoa); color: #fff; border-color: var(--cocoa) }
+.cat-tab:hover:not(.active) { border-color: var(--rose); color: var(--rose) }
+.catalogue-pages {
+  display: none;
+  max-width: 600px; margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  padding-top: 1.5rem; padding-bottom: 2rem;
+  flex-direction: column; gap: 20px;
+}
+.catalogue-pages.active { display: flex; }
+.catalogue-pages img {
+  width: 100%; border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(30,8,4,.13);
+  display: block;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(45%, 320px), 1fr));
+  gap: 14px;
+  max-width: 1140px; margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  padding-bottom: 2rem;
+}
+@media (max-width: 540px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 8px }
+}
+.card {
+  border-radius: var(--r); overflow: hidden; cursor: pointer;
+  background: var(--white);
+  transition: transform .25s, box-shadow .25s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--sh) }
+.card:active { transform: scale(.98) }
+.card-img {
+  position: relative; aspect-ratio: 790 / 320; overflow: hidden;
+  background: var(--bg2);
+}
+.card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s cubic-bezier(.25,.46,.45,.94);
+}
+.card:hover .card-img img { transform: scale(1.04) }
+.card-tag {
+  position: absolute; bottom: 8px; left: 8px;
+  background: rgba(30,8,4,.72); color: rgba(255,255,255,.92);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+}
+.card-name {
+  padding: 9px 10px 11px;
+  font-family: var(--ff-d); font-size: 13px; font-weight: 600;
+  color: var(--fg); line-height: 1.25;
+}
+@media (max-width: 540px) {
+  .card-name { font-size: 12px; padding: 7px 9px 9px }
+}
+
+/* ── HOW TO ORDER ── */
+#pedidos { background: var(--bg2) }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 780px; margin: 0 auto 2.5rem }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; max-width: 400px } }
+.step {
+  background: var(--white); border-radius: var(--r); padding: 1.8rem 1.4rem;
+  text-align: center; border: 1px solid var(--border); box-shadow: var(--sh-sm);
+  transition: transform .3s, box-shadow .3s;
+}
+.step:hover { transform: translateY(-4px); box-shadow: var(--sh) }
+.step-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--bg2); border: 1.5px solid var(--roseli);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto .9rem;
+  font-family: var(--ff-d); font-weight: 600; font-size: 17px; color: var(--fg)
+}
+.step-ico { font-size: 28px; display: block; margin-bottom: .6rem }
+.step-title { font-family: var(--ff-d); font-size: 18px; font-weight: 600; color: var(--fg); margin-bottom: .5rem }
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.65; font-weight: 300 }
+.cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap }
+
+/* ── ABOUT ── */
+#about { background: var(--bg) }
+.about-wrap {
+  max-width: 760px; margin: 0 auto;
+  display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: center;
+}
+@media (max-width: 600px) { .about-wrap { grid-template-columns: 1fr; text-align: center } }
+.about-photo {
+  width: 180px; height: 180px; border-radius: 50%;
+  border: 2.5px solid var(--roseli); background: var(--bg2);
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px rgba(212,135,154,.1), var(--sh);
+  margin: 0 auto;
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover }
+.about-ey { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--rose); display: block; margin-bottom: .5rem }
+.about-name { font-family: var(--ff-d); font-weight: 700; font-size: 26px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); line-height: 1 }
+.about-script { font-family: var(--ff-d); font-style: italic; font-size: 20px; color: var(--rose); display: block; margin-bottom: .4rem }
+.about-loc { font-size: 12px; color: var(--muted); margin-bottom: 1.1rem }
+.about-bio { font-size: 14px; color: var(--fg2); line-height: 1.9; font-weight: 300; margin-bottom: 1.2rem }
+.about-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.4rem }
+@media (max-width: 600px) { .about-chips { justify-content: center } }
+.about-chip { font-size: 11px; padding: 5px 14px; border-radius: 50px; border: 1px solid var(--border); color: var(--fg); background: var(--bg2) }
+.about-links { display: flex; gap: 9px; flex-wrap: wrap }
+@media (max-width: 600px) { .about-links { justify-content: center } }
+.alink {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px;
+  border-radius: 50px; font-size: 12px; font-weight: 600; text-decoration: none;
+  transition: opacity .2s, transform .2s; min-height: 42px;
+}
+.alink:hover { opacity: .82; transform: translateY(-1px) }
+.alink-ig { background: linear-gradient(135deg,#f09433,#dc2743,#bc1888); color: #fff }
+.alink-wa { background: var(--green); color: #fff }
+.alink-loc { background: var(--bg2); color: var(--fg); border: 1px solid var(--border) }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--cocoa); color: rgba(255,255,255,.88);
+  padding: 2.6rem 1rem 1.6rem;
+  padding-bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+.ft-name { font-family: var(--ff-d); font-size: 16px; letter-spacing: .2em; text-transform: uppercase; color: #fff }
+.ft-script { font-family: var(--ff-d); font-style: italic; font-size: 13px; color: var(--roseli); margin-bottom: 1.2rem }
+.ft-links { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.2rem }
+.ft-lnk { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); text-decoration: none; padding: 4px 12px; border-radius: 50px; transition: color .2s; cursor: pointer; background: none; border: none; font-family: var(--ff-b) }
+.ft-lnk:hover { color: var(--roseli) }
+.ft-sep { width: 50px; height: .5px; background: rgba(239,192,203,.2); margin: 1.2rem auto }
+.ft-copy { font-size: 11px; color: rgba(255,255,255,.24); letter-spacing: .05em }
+
+/* ── FLOAT WA ── */
+#float-wa {
+  position: fixed; bottom: 24px; right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  z-index: 200; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 28px rgba(34,197,94,.42); text-decoration: none;
+  transition: transform .3s, box-shadow .3s;
+  animation: wain .5s ease 1s both;
+}
+#float-wa:hover { transform: scale(1.1); box-shadow: 0 14px 40px rgba(34,197,94,.55) }
+@keyframes wain { from { transform: scale(0); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+#float-wa svg { width: 26px; height: 26px; fill: #fff }
+.wa-ring {
+  position: absolute; inset: -6px;
+  border: 2px solid rgba(34,197,94,.4); border-radius: 50%;
+  animation: waring 2.2s ease-out infinite;
+}
+@keyframes waring { 0% { transform: scale(1); opacity: 1 } 100% { transform: scale(1.65); opacity: 0 } }
+
+/* ── MODAL ── */
+.modal-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(30,8,4,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  z-index: 400; align-items: flex-end; justify-content: center;
+  padding: 0;
+}
+@media (min-width: 480px) { .modal-bg { align-items: center; padding: 1rem } }
+.modal-bg.open { display: flex }
+.modal {
+  background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 2rem 1.5rem; width: 100%;
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  animation: slideUp .3s cubic-bezier(.25,.46,.45,.94);
+  max-height: 92svh; overflow-y: auto;
+}
+@media (min-width: 480px) {
+  .modal { border-radius: var(--r-lg); max-width: 420px; padding-bottom: 2rem; animation: modalIn .3s cubic-bezier(.25,.46,.45,.94) }
+  @keyframes modalIn { from { transform: translateY(16px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+}
+@keyframes slideUp { from { transform: translateY(100%) } to { transform: translateY(0) } }
+.modal-handle { width: 36px; height: 4px; border-radius: 2px; background: var(--border); margin: 0 auto 1.4rem }
+@media (min-width: 480px) { .modal-handle { display: none } }
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--bg2); border: none; cursor: pointer; font-size: 14px; color: var(--fg);
+  display: flex; align-items: center; justify-content: center; transition: background .2s;
+}
+.modal-close:hover { background: var(--border) }
+.modal h2 { font-family: var(--ff-d); font-size: 22px; color: var(--fg); margin-bottom: 2px }
+.modal-prod { font-family: var(--ff-d); font-style: italic; font-size: 16px; color: var(--rose); margin-bottom: 1.4rem }
+.mf { margin-bottom: 12px }
+.mf label { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px }
+.mf input, .mf textarea {
+  width: 100%; padding: 11px 13px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: var(--ff-b); font-size: 14px; color: var(--fg); background: var(--bg2);
+  outline: none; transition: border-color .2s;
+}
+.mf input:focus, .mf textarea:focus { border-color: var(--rose) }
+.mf textarea { height: 72px; resize: none }
+.modal-actions { display: flex; gap: 9px; margin-top: 1.4rem }
+.m-wa { flex: 1; padding: 13px; background: var(--green); color: #fff; border: none; border-radius: var(--r); font-family: var(--ff-b); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity .2s; min-height: 48px }
+.m-wa:hover { opacity: .88 }
+.m-ig { flex: 1; padding: 13px; background: linear-gradient(135deg,#f09433,#dc2743,#bc1888); color: #fff; border: none; border-radius: var(--r); font-family: var(--ff-b); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity .2s; min-height: 48px }
+.m-ig:hover { opacity: .88 }
+
+/* ── SCROLL REVEAL ── */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease }
+.rv.vis { opacity: 1; transform: none }
+.rv-d1 { transition-delay: .08s }
+.rv-d2 { transition-delay: .15s }
+.rv-d3 { transition-delay: .22s }
 </style>
 </head>
 <body>
 
 <!-- LOADER -->
-<div id="app-loader">
-  <div class="l-logo">🧁</div>
-  <div class="l-name">PETIT BONHEUR</div>
-  <div class="l-sub">Cargando...</div>
-  <div class="spinner"></div>
+<div id="loader">
+  <div class="l-logo"><img src="logo.png" alt="Petit Bonheur"></div>
+  <div class="l-title">PETIT BONHEUR</div>
+  <div class="l-spin"></div>
 </div>
 
 <!-- TOAST -->
 <div id="toast"></div>
 
 <!-- NAV -->
-<nav id="main-nav">
-  <a class="nav-left" href="#hero">
-    <div class="nav-logo-c">
-      <img id="nav-logo-img" src="logo.png" alt="Petit Bonheur" style="display:block">
-      <span id="nav-logo-fb" style="display:none">🧁</span>
-    </div>
-    <div class="nav-brand">
-      <div class="big">PETIT BONHEUR</div>
-      <div class="sc">by Mila</div>
-    </div>
-  </a>
-  <div class="nav-links">
-    <a class="nlink" id="nav-lnk-carta" href="#productos">Carta</a>
-    <a class="nlink" id="nav-lnk-pedidos" href="#pedidos">Pedidos</a>
-    <a class="nlink" id="nav-lnk-nosotros" href="#nosotros">Nosotros</a>
-    <a class="nav-cta" id="nav-wa" href="#">📱 WhatsApp</a>
-    <div class="lang-sw">
-      <button class="lang-btn active" id="lang-es" onclick="setLang('es')" title="Español">
-        <img src="https://flagcdn.com/w40/es.png" alt="Español">
-      </button>
-      <button class="lang-btn" id="lang-fr" onclick="setLang('fr')" title="Français">
-        <img src="https://flagcdn.com/w40/fr.png" alt="Français">
-      </button>
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">
+      <div class="nav-logo-ring"><img src="logo.png" alt="Petit Bonheur"></div>
+      <div>
+        <div class="nav-name">Petit Bonheur</div>
+        <div class="nav-sub" id="nav-sub">by Mila · Lima</div>
+      </div>
+    </a>
+    <div class="nav-right">
+      <div class="lang-sw">
+        <button class="lang-btn active" id="lang-es" onclick="setLang('es')" title="Español">
+          <img src="https://flagcdn.com/w40/pe.png" alt="ES">
+        </button>
+        <button class="lang-btn" id="lang-fr" onclick="setLang('fr')" title="Français">
+          <img src="https://flagcdn.com/w40/fr.png" alt="FR">
+        </button>
+      </div>
+      <a class="nav-wa" href="#" id="nav-wa-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="txt" id="nav-wa-txt">WhatsApp</span>
+      </a>
     </div>
   </div>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="h-blob1"></div>
-  <div class="h-blob2"></div>
-  <div class="h-blob3"></div>
-
-  <div class="hero-badge" id="hero-badge">✨ Repostería Artesanal · Lima, Perú</div>
-
-  <div class="hero-logo-wrap">
-    <img id="hero-logo-img" src="logo.png" alt="Petit Bonheur" style="display:block">
-    <span id="hero-logo-fb" style="display:none">🧁</span>
+  <div class="hero-deco d1"></div>
+  <div class="hero-deco d2"></div>
+  <div class="hero-logo">
+    <img src="logo.png" alt="Petit Bonheur" id="hero-logo-img">
   </div>
-
+  <div class="hero-eyebrow" id="hero-ey">Repostería Artesanal · Lima, Perú</div>
   <h1 class="hero-h1">PETIT BONHEUR</h1>
-  <span class="hero-sc">by Mila</span>
-
-  <div class="hero-div">♥</div>
-  <p class="hero-sub" id="hero-sub">· Dulces momentos · Lima, Perú ·</p>
-
-  <div class="hero-pills">
-    <span class="pill" id="pill-1">🌸 Hecho con amor</span>
-    <span class="pill" id="pill-2">✨ 100% artesanal</span>
-    <span class="pill" id="pill-3">🎁 Pedidos personalizados</span>
+  <span class="hero-script">by Mila</span>
+  <div class="hero-tags">
+    <span class="hero-tag" id="htag1">🌸 Hecho con amor</span>
+    <span class="hero-tag" id="htag2">✨ 100% artesanal</span>
+    <span class="hero-tag" id="htag3">🎁 Personalizado</span>
   </div>
-
-  <div class="hero-btns">
-    <a href="#productos" class="btn-primary" id="hero-btn-carta">🍰 Ver la carta</a>
-    <a href="#" class="btn-wa" id="hero-wa-btn">📱 Pedir ahora</a>
-  </div>
-
-  <div class="hero-scroll">
-    <span id="hero-scroll-txt">Descubrir</span>
-    <div class="arr">↓</div>
+  <div class="hero-actions">
+    <a href="#catalog" class="btn-primary" id="hero-btn1">🍰 Ver la carta</a>
+    <a href="#" class="btn-wa" id="hero-wa">📱 Pedir ahora</a>
   </div>
 </section>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stat">
-    <div class="stat-num">100%</div>
-    <div class="stat-lbl" id="stat-1">Artesanal</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">0</div>
-    <div class="stat-lbl" id="stat-2">Preservantes</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">♥</div>
-    <div class="stat-lbl" id="stat-3">Hecho con amor</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">✦</div>
-    <div class="stat-lbl" id="stat-4">Pedido a medida</div>
-  </div>
-</div>
 
-<!-- PRODUCTS -->
-<section id="productos" class="sec">
-  <div class="sec-header rv">
-    <div class="sec-tag" id="prod-tag">🍰 La carta</div>
-    <h2 class="sec-title" id="prod-title">NUESTROS PRODUCTOS</h2>
-    <p class="sec-sub" id="prod-sub">Repostería artesanal elaborada a pedido. Cada pieza es única, hecha con ingredientes frescos y mucho amor.</p>
+<!-- CATALOG -->
+<section id="catalog" class="sec" style="padding-top:0">
+  <div class="sec-hd sec-inner rv">
+    <span class="sec-eyebrow" id="cat-ey">🍰 La carte</span>
+    <h2 class="sec-title" id="cat-title">NOS CRÉATIONS</h2>
+    <p class="sec-sub" id="cat-sub">Cookies NYC style, brownies et cakes préparés à Nice. Commandes closes chaque samedi soir.</p>
   </div>
-  <div class="grid" id="products-grid"></div>
-  <div class="orn rv" style="margin-top:2rem">❀ ♥ ❀</div>
+  <div class="sec-inner rv" style="margin-bottom:1.5rem">
+    <div class="price-info-grid">
+      <div class="price-box">
+        <div class="price-box-title">NYC XL · Boîtes</div>
+        <div class="price-rows">
+          <div class="price-row"><span>4 cookies</span><strong>18 €</strong></div>
+          <div class="price-row"><span>6 cookies</span><strong>26 €</strong></div>
+          <div class="price-row"><span>8 cookies</span><strong>34 €</strong></div>
+          <div class="price-row"><span>12 cookies</span><strong>49 €</strong></div>
+          <div class="price-row price-note"><span>Saveurs Signature</span><strong>+0,50 € / cookie</strong></div>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-box-title">Mini NYC · Boîtes</div>
+        <div class="price-rows">
+          <div class="price-row"><span>16 cookies</span><strong>18 €</strong></div>
+          <div class="price-row"><span>24 cookies</span><strong>26 €</strong></div>
+          <div class="price-row"><span>32 cookies</span><strong>34 €</strong></div>
+          <div class="price-row"><span>48 cookies</span><strong>49 €</strong></div>
+          <div class="price-row price-note"><span>Saveurs Signature</span><strong>+2 € / boîte</strong></div>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-box-title">Brownies</div>
+        <div class="price-rows">
+          <div class="price-row"><span>Mini Brownies (8 pcs)</span><strong>15 €</strong></div>
+          <div class="price-row"><span>Duo de Brownies (2 parts)</span><strong>15 €</strong></div>
+          <div class="price-row"><span>Brownie à Partager (9 parts)</span><strong>30 €</strong></div>
+          <div class="price-row price-note"><span>Version Gourmande (toppings)</span><strong>Sur devis</strong></div>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-box-title">Cakes</div>
+        <div class="price-rows">
+          <div class="price-row price-note"><span>Cakes à la tranche ou entiers</span><strong>Sur devis</strong></div>
+          <div class="price-row price-note"><span>Personnalisation possible</span><strong>Contactez-nous</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cat-tabs-wrap">
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="showCat('all')">Tout</button>
+      <button class="cat-tab" onclick="showCat('nyc')">NYC Cookies</button>
+      <button class="cat-tab" onclick="showCat('mini')">Mini Cookies</button>
+      <button class="cat-tab" onclick="showCat('brownies')">Brownies</button>
+      <button class="cat-tab" onclick="showCat('cakes')">Cakes</button>
+      <button class="cat-tab" onclick="showCat('livraison')">Livraison</button>
+    </div>
+  </div>
+
+  <div class="catalogue-pages active" id="cat-all">
+    <img src="catalogue/page_03.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_04.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_05.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_06.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_07.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_09.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_10.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_11.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_12.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_14.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_15.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_16.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_18.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_19.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_20.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_21.jpg" loading="lazy" alt="">
+  </div>
+
+  <div class="catalogue-pages" id="cat-nyc">
+    <img src="catalogue/page_03.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_04.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_05.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_06.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_07.jpg" loading="lazy" alt="">
+  </div>
+
+  <div class="catalogue-pages" id="cat-mini">
+    <img src="catalogue/page_09.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_10.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_11.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_12.jpg" loading="lazy" alt="">
+  </div>
+
+  <div class="catalogue-pages" id="cat-brownies">
+    <img src="catalogue/page_14.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_15.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_16.jpg" loading="lazy" alt="">
+  </div>
+
+  <div class="catalogue-pages" id="cat-cakes">
+    <img src="catalogue/page_18.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_19.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_20.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_21.jpg" loading="lazy" alt="">
+  </div>
+
+  <div class="catalogue-pages" id="cat-livraison">
+    <img src="catalogue/page_26.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_27.jpg" loading="lazy" alt="">
+    <img src="catalogue/page_28.jpg" loading="lazy" alt="">
+  </div>
 </section>
-
-<!-- INSTAGRAM CTA (replaces fake testimonials) -->
-<section id="avis" class="sec">
-  <div class="sec-header rv">
-    <div class="sec-tag">📸 Instagram</div>
-    <h2 class="sec-title" id="ig-title">SÍGUENOS EN INSTAGRAM</h2>
-    <p class="sec-sub" id="ig-sub">Descubre nuestras creaciones, sorpresas y novedades. ¡Cada dulce cuenta una historia!</p>
-  </div>
-  <div class="rv" style="text-align:center">
-    <a id="ig-cta-btn" href="https://www.instagram.com/petitbonheurb" target="_blank"
-       style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:50px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:#fff;text-decoration:none;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 8px 28px rgba(220,39,67,.3);transition:all .25s">
-      📸 @petitbonheurb
-    </a>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section id="galeria" class="sec">
-  <div class="sec-header rv">
-    <div class="sec-tag" id="gal-tag">📸 Galería</div>
-    <h2 class="sec-title" id="gal-title">NUESTRAS CREACIONES</h2>
-    <p class="sec-sub" id="gal-sub">Cada pieza es única, hecha con amor y pasión. Descubre algunas de nuestras creaciones más especiales.</p>
-  </div>
-  <div class="gallery-grid" id="gallery-grid">
-    <div class="gal-empty">📷 Las fotos llegan pronto...</div>
-  </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" onclick="closeLB()">
-  <button id="lb-close" onclick="closeLB()">✕</button>
-  <img id="lb-img" src="" alt="" onclick="event.stopPropagation()">
-  <div id="lb-caption"></div>
-</div>
 
 <!-- HOW TO ORDER -->
 <section id="pedidos" class="sec">
-  <div class="sec-header rv">
-    <div class="sec-tag" id="ped-tag">📦 Pedidos</div>
-    <h2 class="sec-title" id="ped-title">¿CÓMO PEDIR?</h2>
-    <p class="sec-sub" id="ped-sub">Simple, rápido y personalizado. Tu pedido especial en 3 pasos.</p>
-  </div>
-  <div class="steps-grid">
-    <div class="step-card rv rv-d1">
-      <span class="step-ico">🍰</span>
-      <div class="step-num-badge">1</div>
-      <div class="step-title" id="step-t1">Elige tu producto</div>
-      <div class="step-desc" id="step-d1">Explora la carta y encuentra el dulce perfecto para tu ocasión especial.</div>
+  <div class="sec-inner">
+    <div class="sec-hd rv">
+      <span class="sec-eyebrow" id="ped-ey">📦 Pedidos</span>
+      <h2 class="sec-title" id="ped-title">¿CÓMO PEDIR?</h2>
+      <p class="sec-sub" id="ped-sub">Simple, rápido y personalizado. Tu pedido especial en 3 pasos.</p>
     </div>
-    <div class="step-card rv rv-d2">
-      <span class="step-ico">💬</span>
-      <div class="step-num-badge">2</div>
-      <div class="step-title" id="step-t2">Escríbenos los detalles</div>
-      <div class="step-desc" id="step-d2">Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.</div>
+    <div class="steps">
+      <div class="step rv rv-d1">
+        <span class="step-ico">🍰</span>
+        <div class="step-num">1</div>
+        <div class="step-title" id="st1">Elige tu producto</div>
+        <div class="step-desc" id="sd1">Explora la carta y encuentra el dulce perfecto para tu ocasión especial.</div>
+      </div>
+      <div class="step rv rv-d2">
+        <span class="step-ico">💬</span>
+        <div class="step-num">2</div>
+        <div class="step-title" id="st2">Escríbenos los detalles</div>
+        <div class="step-desc" id="sd2">Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.</div>
+      </div>
+      <div class="step rv rv-d3">
+        <span class="step-ico">✨</span>
+        <div class="step-num">3</div>
+        <div class="step-title" id="st3">¡Listo para ti!</div>
+        <div class="step-desc" id="sd3">Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.</div>
+      </div>
     </div>
-    <div class="step-card rv rv-d3">
-      <span class="step-ico">✨</span>
-      <div class="step-num-badge">3</div>
-      <div class="step-title" id="step-t3">¡Listo para ti!</div>
-      <div class="step-desc" id="step-d3">Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.</div>
+    <div class="cta-row rv">
+      <button class="btn-wa" id="ped-wa-btn">📱 Pedir por WhatsApp</button>
+      <a href="https://www.instagram.com/petitbonheurb" target="_blank" class="btn-primary" id="ped-ig-btn">📸 Instagram</a>
     </div>
-  </div>
-  <div class="pedido-cta rv">
-    <button class="btn-wa" id="p-wa-btn">📱 Pedir por WhatsApp</button>
-    <a id="p-ig-btn" href="https://www.instagram.com/petitbonheurb" target="_blank" class="btn-primary" id="ped-ig-btn">📸 Ver en Instagram</a>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="nosotros" class="sec">
-  <div class="about-inner">
-    <div class="rv rv-d1">
-      <div class="about-logo">
-        <img id="about-logo-img" src="" alt="Mila" style="display:none">
-        <span id="about-logo-fb">🧁</span>
+<section id="about" class="sec">
+  <div class="sec-inner">
+    <div class="about-wrap">
+      <div class="rv rv-d1">
+        <div class="about-photo">
+          <img src="logo.png" alt="Mila" id="about-photo-img">
+        </div>
       </div>
-    </div>
-    <div class="rv rv-d2">
-      <div class="about-pre" id="about-pre">Con amor desde Lima</div>
-      <div class="about-name" id="about-name-txt">PETIT BONHEUR</div>
-      <div class="about-sc" id="about-script-txt">by Mila</div>
-      <p id="nosotros-sub">· Con amor desde Lima ·</p>
-      <div id="about-bio">Cada dulce que sale de mi cocina está hecho con ingredientes frescos, mucho cuidado y sobre todo, con amor.</div>
-      <div class="about-tags" id="about-tags-wrap">
-        <span class="atag">100% Artesanal</span>
-        <span class="atag">Sin preservantes</span>
-        <span class="atag">Personalizado</span>
-        <span class="atag">Lima, Perú</span>
-      </div>
-      <div class="alinks">
-        <a id="about-ig" href="https://www.instagram.com/petitbonheurb" class="alink alink-ig" target="_blank">📸 Instagram</a>
-        <a id="about-wa" href="https://wa.me/51" class="alink alink-wa" target="_blank">📱 WhatsApp</a>
-        <span class="alink alink-loc" id="about-loc">📍 Lima, Perú</span>
+      <div class="rv rv-d2">
+        <span class="about-ey" id="ab-ey">Con amor desde Lima</span>
+        <div class="about-name" id="ab-name">PETIT BONHEUR</div>
+        <span class="about-script">by Mila</span>
+        <div class="about-loc" id="ab-loc">📍 Lima, Perú</div>
+        <div class="about-bio" id="ab-bio">Cada dulce que sale de mi cocina está hecho con ingredientes frescos, mucho cuidado y sobre todo, con amor.</div>
+        <div class="about-chips" id="ab-chips">
+          <span class="about-chip">100% Artesanal</span>
+          <span class="about-chip">Sin preservantes</span>
+          <span class="about-chip">Personalizado</span>
+        </div>
+        <div class="about-links">
+          <a href="https://www.instagram.com/petitbonheurb" class="alink alink-ig" target="_blank" id="ab-ig">📸 Instagram</a>
+          <a href="#" class="alink alink-wa" id="ab-wa">📱 WhatsApp</a>
+          <span class="alink alink-loc" id="ab-loct">📍 Lima, Perú</span>
+        </div>
       </div>
     </div>
   </div>
@@ -765,47 +785,43 @@ footer{background:var(--choco);padding:3rem 2rem 1.8rem;text-align:center}
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">PETIT BONHEUR</div>
-  <div class="footer-script">by Mila</div>
-  <div class="footer-links">
-    <a class="footer-lnk" href="#productos" id="ft-carta">Carta</a>
-    <a class="footer-lnk" href="#pedidos" id="ft-pedidos">Pedidos</a>
-    <a class="footer-lnk" href="#nosotros" id="ft-nosotros">Nosotros</a>
-    <a class="footer-lnk" id="footer-ig" href="https://www.instagram.com/petitbonheurb" target="_blank">Instagram</a>
+  <div class="ft-name">PETIT BONHEUR</div>
+  <div class="ft-script">by Mila</div>
+  <div class="ft-links">
+    <a class="ft-lnk" href="#catalog" id="ft1">Carta</a>
+    <a class="ft-lnk" href="#pedidos" id="ft2">Pedidos</a>
+    <a class="ft-lnk" href="#about" id="ft3">Nosotros</a>
+    <a class="ft-lnk" href="https://www.instagram.com/petitbonheurb" target="_blank" id="ft-ig">Instagram</a>
   </div>
-  <div class="footer-sep"></div>
-  <div class="footer-copy" id="footer-copy">© 2026 Petit Bonheur by Mila · Repostería artesanal · Lima, Perú</div>
+  <div class="ft-sep"></div>
+  <div class="ft-copy" id="ft-copy">© 2026 Petit Bonheur by Mila · Lima, Perú</div>
 </footer>
 
-<!-- FLOATING WHATSAPP -->
-<a href="#" id="float-wa" title="Pedir por WhatsApp">
-  <div class="wa-pulse"></div>
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
+<!-- FLOAT WA -->
+<a href="#" id="float-wa" title="WhatsApp">
+  <div class="wa-ring"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <!-- ORDER MODAL -->
-<div class="modal-ov" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
-    <button class="mx" onclick="closeModal()">✕</button>
-    <h2 id="modal-title">Hacer un pedido</h2>
-    <div class="modal-p" id="modal-p"></div>
-    <div class="mf"><label id="modal-lbl1">Tu nombre</label><input id="m-nom" placeholder="¿Cómo te llamas?"></div>
-    <div class="mf"><label id="modal-lbl2">¿Cuándo lo necesitas?</label><input id="m-fecha" type="date"></div>
-    <div class="mf"><label id="modal-lbl3">Detalles del pedido</label><textarea id="m-det" placeholder="Sabor, decoración, dedicatoria..."></textarea></div>
-    <div class="m-acts">
-      <button class="bwa" onclick="envWA()">📱 WhatsApp</button>
-      <button class="biga" onclick="envIG()">📸 Instagram</button>
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="m-title">Hacer un pedido</h2>
+    <div class="modal-prod" id="m-prod"></div>
+    <div class="mf"><label id="ml1">Tu nombre</label><input id="m-nom" placeholder="¿Cómo te llamas?"></div>
+    <div class="mf"><label id="ml2">¿Cuándo lo necesitas?</label><input id="m-fecha" type="date"></div>
+    <div class="mf"><label id="ml3">Detalles del pedido</label><textarea id="m-det" placeholder="Sabor, decoración, dedicatoria..."></textarea></div>
+    <div class="modal-actions">
+      <button class="m-wa" onclick="envWA()">📱 WhatsApp</button>
+      <button class="m-ig" onclick="envIG()">📸 Instagram</button>
     </div>
   </div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-const firebaseConfig = {
+<script>
+const FB_CFG = {
   apiKey: "AIzaSyBiCH3AKCQe0-SfFTtjo3JtRgTV7gAhKTE",
   authDomain: "petitbonheur-a5ed5.firebaseapp.com",
   projectId: "petitbonheur-a5ed5",
@@ -814,378 +830,311 @@ const firebaseConfig = {
   appId: "1:258313826966:web:b57c80da8cee8f2b0c88b7"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-/* ===== TRANSLATIONS ===== */
-const TRANS = {
+/* ── TRANSLATIONS ── */
+const T = {
   es: {
-    loader: 'Cargando...',
-    navCarta: 'Carta', navPedidos: 'Pedidos', navNosotros: 'Nosotros',
-    heroBadge: '✨ Repostería Artesanal · Lima, Perú',
-    heroSub: '· Dulces momentos · Lima, Perú ·',
-    pill1: '🌸 Hecho con amor', pill2: '✨ 100% artesanal', pill3: '🎁 Pedidos personalizados',
-    heroBtnCarta: '🍰 Ver la carta', heroBtnWa: '📱 Pedir ahora', heroScroll: 'Descubrir',
-    stat1: 'Artesanal', stat2: 'Preservantes', stat3: 'Hecho con amor', stat4: 'Pedido a medida',
-    prodTag: '🍰 La carta', prodTitle: 'NUESTROS PRODUCTOS',
-    prodSub: 'Repostería artesanal elaborada a pedido. Cada pieza es única, hecha con ingredientes frescos y mucho amor.',
-    igTitle: 'SÍGUENOS EN INSTAGRAM',
-    igSub: 'Descubre nuestras creaciones, sorpresas y novedades. ¡Cada dulce cuenta una historia!',
-    galTag: '📸 Galería', galTitle: 'NUESTRAS CREACIONES',
-    galSub: 'Cada pieza es única, hecha con amor y pasión. Descubre algunas de nuestras creaciones más especiales.',
-    galEmpty: '📷 Las fotos llegan pronto...',
-    pedTag: '📦 Pedidos', pedTitle: '¿CÓMO PEDIR?',
-    pedSub: 'Simple, rápido y personalizado. Tu pedido especial en 3 pasos.',
-    stepT1: 'Elige tu producto', stepD1: 'Explora la carta y encuentra el dulce perfecto para tu ocasión especial.',
-    stepT2: 'Escríbenos los detalles', stepD2: 'Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.',
-    stepT3: '¡Listo para ti!', stepD3: 'Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.',
-    pedWa: '📱 Pedir por WhatsApp', pedIg: '📸 Ver en Instagram',
-    aboutPre: 'Con amor desde Lima',
-    ftCarta: 'Carta', ftPedidos: 'Pedidos', ftNosotros: 'Nosotros',
-    ftCopy: '© 2026 Petit Bonheur by Mila · Repostería artesanal · Lima, Perú',
-    modalTitle: 'Hacer un pedido',
-    modalLbl1: 'Tu nombre', modalPh1: '¿Cómo te llamas?',
-    modalLbl2: '¿Cuándo lo necesitas?',
-    modalLbl3: 'Detalles del pedido', modalPh3: 'Sabor, decoración, dedicatoria...',
-    cardBtn: 'Pedir →',
-    waMsg: 'Hola Mila! 🌸 Quiero hacer un pedido',
-    waMsgFull: (n,p,pr,f,d) => `Hola Mila! 🌸 Me llamo ${n}.\n\nQuiero pedir: ${p} (${pr})`+(f?`\n📅 Para el: ${f}`:'')+(d?`\n✨ Detalles: ${d}`:'')+'\n\n¡Gracias! 🎂',
+    navSub: 'by Mila · Nice', navWa: 'WhatsApp',
+    heroEy: 'Repostería Artesanal · Nice, Francia',
+    htag1: '🌸 Hecho con amor', htag2: '✨ 100% artesanal', htag3: '🚚 Envíos a toda Francia',
+    heroBtn1: '🍰 Ver la carta', heroWa: '📱 Pedir ahora', heroScroll: 'Descubrir',
+    s1:'Artesanal', s2:'Desde', s3:'Con amor', s4:'Envíos Francia',
+    catEy:'🍰 La carta', catTitle:'NUESTROS PRODUCTOS',
+    catSub:'Cookies NYC estilo, brownies y cakes artesanales preparados en Nice con ingredientes frescos.',
+    chipAll: 'Todos',
+    pedEy:'📦 Pedidos', pedTitle:'¿CÓMO PEDIR?',
+    pedSub:'Simple, rápido y personalizado. Tu pedido especial en 3 pasos.',
+    st1:'Elige tu producto', sd1:'Explora la carta y encuentra el dulce perfecto para tu ocasión.',
+    st2:'Escríbenos los detalles', sd2:'Dinos la fecha, la cantidad y el sabor que deseas.',
+    st3:'¡Listo para ti!', sd3:'Mila confirma tu pedido y lo prepara con amor. Retiro en Nice Nord o envío a domicilio.',
+    pedWa:'📱 Pedir por WhatsApp', pedIg:'📸 Instagram',
+    abEy:'Con amor desde Nice',
+    ft1:'Carta', ft2:'Pedidos', ft3:'Nosotros',
+    ftCopy:'© 2026 Petit Bonheur by Mila · Nice, Francia',
+    mTitle:'Hacer un pedido', ml1:'Tu nombre', mPh1:'¿Cómo te llamas?',
+    ml2:'¿Para cuándo lo necesitas?', ml3:'Detalles del pedido', mPh3:'Sabor, cantidad, dedicatoria...',
+    cardBtn:'Pedir →',
+    waMsg: n => `Hola Mila! 🌸 Me llamo ${n[0]}.\n\nQuiero pedir: ${n[1]} (${n[2]})`+(n[3]?`\n📅 Para el: ${n[3]}`:'')+( n[4]?`\n✨ Detalles: ${n[4]}`:'')+'\n\n¡Gracias! 🎂',
+    waHello:'Hola Mila! 🌸 Quiero hacer un pedido',
   },
   fr: {
-    loader: 'Chargement...',
-    navCarta: 'Carte', navPedidos: 'Commandes', navNosotros: 'À propos',
-    heroBadge: '✨ Pâtisserie Artisanale · Lima, Pérou',
-    heroSub: '· Doux moments · Lima, Pérou ·',
-    pill1: '🌸 Fait avec amour', pill2: '✨ 100% artisanal', pill3: '🎁 Commandes personnalisées',
-    heroBtnCarta: '🍰 Voir la carte', heroBtnWa: '📱 Commander', heroScroll: 'Découvrir',
-    stat1: 'Artisanal', stat2: 'Conservateurs', stat3: 'Fait avec amour', stat4: 'Sur mesure',
-    prodTag: '🍰 La carte', prodTitle: 'NOS PRODUITS',
-    prodSub: "Pâtisserie artisanale faite sur commande. Chaque pièce est unique, préparée avec des ingrédients frais et beaucoup d'amour.",
-    igTitle: 'SUIVEZ-NOUS SUR INSTAGRAM',
-    igSub: 'Découvrez nos créations, surprises et nouveautés. Chaque douceur raconte une histoire !',
-    galTag: '📸 Galerie', galTitle: 'NOS CRÉATIONS',
-    galSub: "Chaque pièce est unique, faite avec amour et passion. Découvrez quelques-unes de nos créations les plus spéciales.",
-    galEmpty: '📷 Les photos arrivent bientôt...',
-    pedTag: '📦 Commandes', pedTitle: 'COMMENT COMMANDER ?',
-    pedSub: 'Simple, rapide et personnalisé. Votre commande spéciale en 3 étapes.',
-    stepT1: 'Choisissez votre produit', stepD1: 'Explorez la carte et trouvez la douceur parfaite pour votre occasion spéciale.',
-    stepT2: 'Écrivez-nous les détails', stepD2: "Dites-nous la date, la saveur, la décoration et si vous avez besoin d'une dédicace.",
-    stepT3: "C'est prêt pour vous !", stepD3: 'Mila confirme votre commande et la prépare avec amour. Retrait ou livraison à Lima.',
-    pedWa: '📱 Commander par WhatsApp', pedIg: '📸 Voir sur Instagram',
-    aboutPre: 'Avec amour depuis Lima',
-    ftCarta: 'Carte', ftPedidos: 'Commandes', ftNosotros: 'À propos',
-    ftCopy: '© 2026 Petit Bonheur by Mila · Pâtisserie artisanale · Lima, Pérou',
-    modalTitle: 'Passer une commande',
-    modalLbl1: 'Ton prénom', modalPh1: "Comment tu t'appelles ?",
-    modalLbl2: "Quand en as-tu besoin ?",
-    modalLbl3: 'Détails de la commande', modalPh3: 'Parfum, décoration, dédicace...',
-    cardBtn: 'Commander →',
-    waMsg: 'Bonjour Mila ! 🌸 Je voudrais passer une commande',
-    waMsgFull: (n,p,pr,f,d) => `Bonjour Mila ! 🌸 Je m'appelle ${n}.\n\nJe voudrais commander : ${p} (${pr})`+(f?`\n📅 Pour le : ${f}`:'')+(d?`\n✨ Détails : ${d}`:'')+'\n\nMerci ! 🎂',
+    navSub: 'by Mila · Nice', navWa: 'WhatsApp',
+    heroEy: 'Pâtisserie Artisanale · Nice, France',
+    htag1: '🌸 Fait avec amour', htag2: '✨ 100% artisanal', htag3: '🚚 Livraison partout en France',
+    heroBtn1: '🍰 Voir la carte', heroWa: '📱 Commander', heroScroll: 'Découvrir',
+    s1:'Artisanal', s2:'À partir de', s3:'Avec amour', s4:'Livraison France',
+    catEy:'🍰 La carte', catTitle:'NOS PRODUITS',
+    catSub:"Cookies NYC style, brownies et cakes à la péruvienne préparés à Nice. Commandes closes chaque samedi soir.",
+    chipAll: 'Tous',
+    pedEy:'📦 Commandes', pedTitle:'COMMENT COMMANDER ?',
+    pedSub:'Simple, rapide et personnalisé. Votre commande en 3 étapes.',
+    st1:'Choisissez', sd1:'Parcourez la carte et trouvez la douceur parfaite pour votre occasion.',
+    st2:'Écrivez-nous', sd2:"Indiquez la date, la quantité, le parfum et tout détail spécial.",
+    st3:"C'est prêt !", sd3:"Mila confirme votre commande et la prépare avec amour. Retrait Nice Nord ou livraison à domicile.",
+    pedWa:'📱 Commander par WhatsApp', pedIg:'📸 Instagram',
+    abEy:'Fait avec amour à Nice',
+    ft1:'Carte', ft2:'Commandes', ft3:'À propos',
+    ftCopy:'© 2026 Petit Bonheur by Mila · Nice, France',
+    mTitle:'Passer une commande', ml1:'Votre prénom', mPh1:"Comment vous appelez-vous ?",
+    ml2:"Pour quand en avez-vous besoin ?", ml3:'Détails de la commande', mPh3:'Parfum, quantité, dédicace...',
+    cardBtn:'Commander →',
+    waMsg: n => `Bonjour Mila ! 🌸 Je m'appelle ${n[0]}.\n\nJe voudrais commander : ${n[1]} (${n[2]})`+(n[3]?`\n📅 Pour le : ${n[3]}`:'')+( n[4]?`\n✨ Détails : ${n[4]}`:'')+'\n\nMerci ! 🎂',
+    waHello:'Bonjour Mila ! 🌸 Je voudrais passer une commande',
   }
 };
 
-let currentLang = localStorage.getItem('pb-lang') || 'es';
-
-window.setLang = function(lang) {
-  currentLang = lang;
-  localStorage.setItem('pb-lang', lang);
-  const t = TRANS[lang];
-  const g = id => document.getElementById(id);
-
-  // Lang buttons
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  g('lang-'+lang)?.classList.add('active');
-
-  // Nav
-  g('nav-lnk-carta').textContent = t.navCarta;
-  g('nav-lnk-pedidos').textContent = t.navPedidos;
-  g('nav-lnk-nosotros').textContent = t.navNosotros;
-
-  // Hero
-  g('hero-badge').textContent = t.heroBadge;
-  g('hero-sub').textContent = t.heroSub;
-  g('pill-1').textContent = t.pill1;
-  g('pill-2').textContent = t.pill2;
-  g('pill-3').textContent = t.pill3;
-  g('hero-btn-carta').textContent = t.heroBtnCarta;
-  g('hero-wa-btn').textContent = t.heroBtnWa;
-  g('hero-scroll-txt').textContent = t.heroScroll;
-
-  // Stats
-  g('stat-1').textContent = t.stat1;
-  g('stat-2').textContent = t.stat2;
-  g('stat-3').textContent = t.stat3;
-  g('stat-4').textContent = t.stat4;
-
-  // Products
-  g('prod-tag').textContent = t.prodTag;
-  g('prod-title').textContent = t.prodTitle;
-  g('prod-sub').textContent = t.prodSub;
-
-  // Instagram
-  g('ig-title').textContent = t.igTitle;
-  g('ig-sub').textContent = t.igSub;
-
-  // Gallery
-  g('gal-tag').textContent = t.galTag;
-  g('gal-title').textContent = t.galTitle;
-  g('gal-sub').textContent = t.galSub;
-  const galEmpty = document.querySelector('.gal-empty');
-  if(galEmpty) galEmpty.textContent = t.galEmpty;
-
-  // Pedidos
-  g('ped-tag').textContent = t.pedTag;
-  g('ped-title').textContent = t.pedTitle;
-  g('ped-sub').textContent = t.pedSub;
-  g('step-t1').textContent = t.stepT1; g('step-d1').textContent = t.stepD1;
-  g('step-t2').textContent = t.stepT2; g('step-d2').textContent = t.stepD2;
-  g('step-t3').textContent = t.stepT3; g('step-d3').textContent = t.stepD3;
-  g('p-wa-btn').textContent = t.pedWa;
-  g('p-ig-btn').textContent = t.pedIg;
-
-  // About
-  g('about-pre').textContent = t.aboutPre;
-
-  // Footer
-  g('ft-carta').textContent = t.ftCarta;
-  g('ft-pedidos').textContent = t.ftPedidos;
-  g('ft-nosotros').textContent = t.ftNosotros;
-  g('footer-copy').textContent = t.ftCopy;
-
-  // Modal
-  g('modal-title').textContent = t.modalTitle;
-  g('modal-lbl1').textContent = t.modalLbl1;
-  g('m-nom').placeholder = t.modalPh1;
-  g('modal-lbl2').textContent = t.modalLbl2;
-  g('modal-lbl3').textContent = t.modalLbl3;
-  g('m-det').placeholder = t.modalPh3;
-
-  // Re-render product cards to update button text
-  if(cfg.products?.length) renderCards();
+let lang = (()=>{ try { return localStorage.getItem('pb-lang') || 'fr' } catch { return 'fr' } })();
+let cfg = {
+  wa:'33', ig:'petitbonheurb', loc:'Nice, France',
+  logoUrl:'', profileUrl:'',
+  nom:'PETIT BONHEUR', script:'by Mila',
+  bio:"Chaque douceur qui sort de ma cuisine est préparée avec des ingrédients frais, beaucoup de soin et surtout, avec amour.",
+  tags:'100% Artisanal,Sans conservateurs,Sur commande,Livraison France',
+  products: []
 };
-
-/* --- Nav scroll effect --- */
-const nav = document.getElementById('main-nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-window.addEventListener('scroll', onScroll, {passive:true});
-onScroll();
-
-/* --- Scroll reveal --- */
-function initReveal() {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if(e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); }
-    });
-  }, {threshold: 0.1});
-  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
-}
-
-/* --- Default products --- */
 const DEFAULT_PRODUCTS = [
-  {photo:'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=600&q=80',tag:'Repostería',name:'Torta de cumpleaños',desc:'Bizcocho húmedo con crema artesanal, decorada a medida para tu celebración especial.',price:'S/. 80 – 180'},
-  {photo:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80',tag:'Regalo',name:'Gift Box Dulce',desc:'Caja premium con galletas, alfajores y detalles florales artesanales.',price:'S/. 65 – 110'},
-  {photo:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80',tag:'Clásico',name:'Queque Artesanal',desc:'Esponjoso y húmedo. Disponible en varios sabores de temporada.',price:'S/. 45 – 70'},
-  {photo:'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80',tag:'Festivo',name:'Cupcakes',desc:'Rellenos y decorados con frosting artesanal. Perfectos para celebrar.',price:'S/. 35 – 60 (x6)'},
-  {photo:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80',tag:'Personalizado',name:'Galletas Decoradas',desc:'Con royal icing artesanal, diseñadas con nombre o motivo especial.',price:'S/. 30 – 55'},
-  {photo:'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&q=80',tag:'Peruano',name:'Alfajores & Mini Dulces',desc:'Clásicos con manjar blanco casero y cobertura de azúcar o chocolate.',price:'S/. 25 – 45'},
+  // ── NYC STYLE XL COOKIES ──
+  {photo:'photos/nyc_choc_noir.jpg', tag:'NYC XL',
+   name_fr:'NYC Chocolat Noir', name_es:'NYC Chocolate Negro',
+   desc_fr:'Bords dorés croustillants, cœur moelleux aux généreux éclats de chocolat noir.',
+   desc_es:'Bordes dorados crujientes, corazón tierno con trozos generosos de chocolate negro.',
+   price:'À partir de 18 €'},
+  {photo:'photos/nyc_cafe.jpg', tag:'NYC XL',
+   name_fr:'NYC Café', name_es:'NYC Café',
+   desc_fr:"L'intensité du café mariée aux éclats de chocolat noir dans une pâte dorée.",
+   desc_es:'La intensidad del café combinada con trozos de chocolate negro en una masa dorada.',
+   price:'À partir de 18 €'},
+  {photo:'photos/nyc_choc_lait.jpg', tag:'NYC XL',
+   name_fr:'NYC Chocolat au Lait', name_es:'NYC Chocolate con Leche',
+   desc_fr:'Des morceaux de chocolat au lait fondants parsèment chaque bouchée de gourmandise.',
+   desc_es:'Trozos de chocolate con leche derretidos en cada bocado goloso.',
+   price:'À partir de 18 €'},
+  {photo:'photos/nyc_choc_blanc.jpg', tag:'NYC XL',
+   name_fr:'NYC Chocolat Blanc', name_es:'NYC Chocolate Blanco',
+   desc_fr:'Un cœur moelleux aux délicats éclats de chocolat blanc, doux et réconfortant.',
+   desc_es:'Un corazón tierno con delicados trozos de chocolate blanco, suave y reconfortante.',
+   price:'À partir de 18 €'},
+  {photo:'photos/nyc_brownie.jpg', tag:'NYC XL',
+   name_fr:'NYC Brownie', name_es:'NYC Brownie',
+   desc_fr:'Des morceaux de brownie fondant se glissent dans toute la pâte pour une texture irrésistible.',
+   desc_es:'Trozos de brownie fundente se mezclan en toda la masa para una textura irresistible.',
+   price:'À partir de 18 €'},
+  {photo:'photos/nyc_mms.jpg', tag:'NYC XL',
+   name_fr:"NYC M&M's", name_es:"NYC M&M's",
+   desc_fr:"Les M&M's cacahuète croquent sous la dent, mariés aux éclats de chocolat noir.",
+   desc_es:"Los M&M's de maní crujen en cada mordida, combinados con trozos de chocolate negro.",
+   price:'À partir de 18 €'},
+  // NYC Signature XL (+0,50€/cookie)
+  {photo:'photos/nyc_biscoff.jpg', tag:'NYC Signature',
+   name_fr:'NYC Biscoff', name_es:'NYC Biscoff',
+   desc_fr:'Éclats de biscuits Biscoff dans la pâte, cœur fondant de crème spéculoos caramel et cannelle.',
+   desc_es:'Trozos de galletas Biscoff en la masa, corazón fundente de crema speculoos caramelo y canela.',
+   price:'+0,50 € / cookie'},
+  {photo:'photos/nyc_tiramisu.jpg', tag:'NYC Signature',
+   name_fr:'NYC Tiramisu', name_es:'NYC Tiramisú',
+   desc_fr:'Pâte au café avec un cœur fondant de crème tiramisu, une expérience dessert complète.',
+   desc_es:'Masa de café con un corazón fundente de crema tiramisú, una experiencia de postre completa.',
+   price:'+0,50 € / cookie'},
+  {photo:'photos/nyc_kinder.jpg', tag:'NYC Signature',
+   name_fr:'NYC Kinder Country', name_es:'NYC Kinder Country',
+   desc_fr:'Morceaux de Kinder Country et éclats de chocolat au lait dans une pâte généreuse.',
+   desc_es:'Trozos de Kinder Country y pedazos de chocolate con leche en una masa generosa.',
+   price:'+0,50 € / cookie'},
+  {photo:'photos/nyc_brigadeiro.jpg', tag:'NYC Signature',
+   name_fr:'NYC Brigadeiro Ruby', name_es:'NYC Brigadeiro Ruby',
+   desc_fr:'Cœur onctueux de brigadeiro aux fruits rouges et éclats de chocolat blanc.',
+   desc_es:'Corazón suave de brigadeiro de frutos rojos y trozos de chocolate blanco.',
+   price:'+0,50 € / cookie'},
+  // ── MINI NYC COOKIES ──
+  {photo:'photos/mini_choc_noir.jpg', tag:'Mini NYC',
+   name_fr:'Mini NYC Chocolat Noir', name_es:'Mini NYC Chocolate Negro',
+   desc_fr:'Toute la gourmandise des NYC en version mini, aux éclats de chocolat noir.',
+   desc_es:'Todo el placer de los NYC en versión mini, con trozos de chocolate negro.',
+   price:'À partir de 18 €'},
+  {photo:'photos/mini_cafe.jpg', tag:'Mini NYC',
+   name_fr:'Mini NYC Café', name_es:'Mini NYC Café',
+   desc_fr:"L'intensité du café en format mini, parfaits pour partager.",
+   desc_es:'La intensidad del café en formato mini, perfectos para compartir.',
+   price:'À partir de 18 €'},
+  {photo:'photos/mini_choc_lait.jpg', tag:'Mini NYC',
+   name_fr:'Mini NYC Chocolat au Lait', name_es:'Mini NYC Chocolate con Leche',
+   desc_fr:'Fondants et moelleux, avec de généreux morceaux de chocolat au lait.',
+   desc_es:'Fundentes y tiernos, con generosos trozos de chocolate con leche.',
+   price:'À partir de 18 €'},
+  {photo:'photos/mini_choc_blanc.jpg', tag:'Mini NYC',
+   name_fr:'Mini NYC Chocolat Blanc', name_es:'Mini NYC Chocolate Blanco',
+   desc_fr:'Douceur et moelleux avec des éclats de chocolat blanc fondants.',
+   desc_es:'Suavidad y ternura con trozos de chocolate blanco fundentes.',
+   price:'À partir de 18 €'},
+  {photo:'photos/mini_brownie.jpg', tag:'Mini NYC',
+   name_fr:'Mini NYC Brownie', name_es:'Mini NYC Brownie',
+   desc_fr:'De généreux morceaux de brownie fondant se glissent dans toute la pâte.',
+   desc_es:'Generosos trozos de brownie fundente se mezclan en toda la masa.',
+   price:'À partir de 18 €'},
+  {photo:'photos/mini_mms.jpg', tag:'Mini NYC',
+   name_fr:"Mini NYC M&M's", name_es:"Mini NYC M&M's",
+   desc_fr:"Les M&M's cacahuète croquent sous la dent, leur coque colorée marie l'amertume du chocolat noir.",
+   desc_es:"Los M&M's de maní crujen en cada mordida, su cáscara colorida combina con el amargor del chocolate negro.",
+   price:'À partir de 18 €'},
+  // Mini Signature (+2€/boîte)
+  {photo:'photos/mini_biscoff.jpg', tag:'Mini Signature',
+   name_fr:'Mini NYC Biscoff', name_es:'Mini NYC Biscoff',
+   desc_fr:'Éclats croquants de biscuits Biscoff et cœur fondant de crème spéculoos caramel et cannelle.',
+   desc_es:'Trozos crujientes de galletas Biscoff y corazón fundente de crema de speculoos.',
+   price:'+2 € / boîte'},
+  {photo:'photos/mini_brigadeiro.jpg', tag:'Mini Signature',
+   name_fr:'Mini NYC Brigadeiro Ruby', name_es:'Mini NYC Brigadeiro Ruby',
+   desc_fr:'Cœur onctueux de brigadeiro aux fruits rouges et douceur des morceaux de chocolat blanc.',
+   desc_es:'Corazón suave de brigadeiro de frutos rojos y dulzura de los trozos de chocolate blanco.',
+   price:'+2 € / boîte'},
+  // ── BROWNIES ──
+  {photo:'photos/brownies_mini.jpg', tag:'Brownies',
+   name_fr:'Mini Brownies', name_es:'Mini Brownies',
+   desc_fr:'Boîte de 8 pièces. De petites bouchées fondantes nappées de fudge au chocolat.',
+   desc_es:'Caja de 8 piezas. Pequeños bocados fundentes cubiertos de fudge de chocolate.',
+   price:'15 €'},
+  {photo:'photos/brownie_duo.jpg', tag:'Brownies',
+   name_fr:'Duo de Brownies', name_es:'Dúo de Brownies',
+   desc_fr:"Boîte de 2 grandes parts. À savourer à deux, jusqu'à la dernière miette.",
+   desc_es:'Caja de 2 porciones grandes. Para disfrutar en pareja, hasta la última miga.',
+   price:'15 €'},
+  {photo:'photos/brownie_partager.jpg', tag:'Brownies',
+   name_fr:'Brownie à Partager', name_es:'Brownie para Compartir',
+   desc_fr:'9 parts. Un grand brownie fondant à déguster en famille ou entre amis.',
+   desc_es:'9 porciones. Un gran brownie fundente para disfrutar en familia o con amigos.',
+   price:'30 €'},
+  {photo:'photos/brownie_gourmand.jpg', tag:'Brownies',
+   name_fr:'Version Gourmande', name_es:'Versión Gourmet',
+   desc_fr:'9 parts ou 16 mini-portions. Toppings au choix (Ferrero, Kinder…) + sauces. Sur devis.',
+   desc_es:'9 porciones o 16 mini-porciones. Toppings a elección (Ferrero, Kinder…) + salsas. Precio a consultar.',
+   price:'Sur devis'},
+  // ── CAKES À LA PÉRUVIENNE ──
+  {photo:'photos/cake_orange_grec.jpg', tag:'Cakes',
+   name_fr:'Cake Yaourt Grec & Orange', name_es:'Cake Yogur Griego & Naranja',
+   desc_fr:"Le yaourt grec donne une mie tendre et moelleuse. L'orange apporte une note fraîche et acidulée.",
+   desc_es:'El yogur griego da una miga tierna y esponjosa. La naranja aporta una nota fresca y ligeramente ácida.',
+   price:'Sur devis'},
+  {photo:'photos/cake_orange.jpg', tag:'Cakes',
+   name_fr:"Cake à l'Orange", name_es:'Cake de Naranja',
+   desc_fr:"Sous son glaçage onctueux au fromage frais et à l'orange, une mie moelleuse au parfum d'agrumes.",
+   desc_es:'Bajo su glaseado suave de queso fresco y naranja, una miga esponjosa con aroma a cítricos.',
+   price:'Sur devis'},
+  {photo:'photos/cake_citron.jpg', tag:'Cakes',
+   name_fr:'Cake Citron & Myrtilles', name_es:'Cake Limón & Arándanos',
+   desc_fr:'Des myrtilles nichées dans une mie parfumée au citron, avec un glaçage doux et acidulé.',
+   desc_es:'Arándanos en una miga perfumada a limón, con un glaseado suave y ligeramente ácido.',
+   price:'Sur devis'},
+  {photo:'photos/cake_vanille.jpg', tag:'Cakes',
+   name_fr:'Cake Yaourt & Vanille', name_es:'Cake Yogur & Vainilla',
+   desc_fr:'Une fine croûte dorée laisse place à une mie moelleuse au yaourt, délicatement parfumée à la vanille.',
+   desc_es:'Una fina corteza dorada da paso a una miga esponjosa de yogur, delicadamente perfumada a vainilla.',
+   price:'Sur devis'},
+  {photo:'photos/cake_pepites.jpg', tag:'Cakes',
+   name_fr:'Cake Pépites de Chocolat', name_es:'Cake Pepitas de Chocolate',
+   desc_fr:'Sous un voile de sucre glace, chaque tranche révèle de généreuses pépites de chocolat.',
+   desc_es:'Bajo un velo de azúcar glass, cada rebanada revela generosas pepitas de chocolate.',
+   price:'Sur devis'},
+  {photo:'photos/cake_chocolat.jpg', tag:'Cakes',
+   name_fr:'Cake au Chocolat', name_es:'Cake de Chocolate',
+   desc_fr:"Une ganache onctueuse nappe le dessus et coule sur les bords d'une mie intensément chocolatée.",
+   desc_es:'Una ganache suave cubre la parte superior y se derrama por los bordes de una miga intensamente chocolateada.',
+   price:'Sur devis'},
+  {photo:'photos/cake_carottes.jpg', tag:'Cakes',
+   name_fr:'Cake Carottes & Fruits Secs', name_es:'Cake Zanahorias & Frutos Secos',
+   desc_fr:'Éclats de fruits secs pour le croquant, mie moelleuse aux carottes, glaçage au fromage frais.',
+   desc_es:'Trozos de frutos secos para textura, miga esponjosa de zanahoria, glaseado de queso fresco.',
+   price:'Sur devis'},
 ];
 
-let cfg = {
-  wa:'51', ig:'petitbonheurb', loc:'Lima, Perú',
-  logoUrl:'', profileUrl:'', profilePos:{x:0,y:0},
-  nom:'PETIT BONHEUR', script:'by Mila',
-  nosub:'· Con amor desde Lima ·',
-  bio:'Cada dulce que sale de mi cocina está hecho con ingredientes frescos, mucho cuidado y sobre todo, con amor.',
-  tags:'100% Artesanal,Sin preservantes,Personalizado,Lima, Perú',
-  products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS))
+let curProd = null;
+let activeChip = 'all';
+
+function convertPrice(p) { return p; }
+
+/* ── SCROLL REVEAL ── */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target) } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.rv:not(.vis)').forEach(el => obs.observe(el));
+}
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+/* ── TOAST ── */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ── CHIPS ── */
+function renderChips() {
+  const chips = document.getElementById('cat-chips');
+  if (!chips) return;
+  const tags = [...new Set(cfg.products.map(p => p.tag).filter(Boolean))];
+  const t = T[lang];
+  chips.innerHTML = `<button class="cat-chip${activeChip==='all'?' active':''}" onclick="filterCat('all')">${t.chipAll}</button>` +
+    tags.map(tag => `<button class="cat-chip${activeChip===tag?' active':''}" onclick="filterCat('${tag.replace(/'/g,"\\'")}')"> ${tag}</button>`).join('');
+}
+
+window.showCat = function(cat) {
+  ['all','nyc','mini','brownies','cakes','livraison'].forEach(c => {
+    const el = document.getElementById('cat-'+c);
+    if (el) el.classList.toggle('active', c === cat);
+  });
+  document.querySelectorAll('.cat-tab').forEach((btn, i) => {
+    btn.classList.toggle('active', ['all','nyc','mini','brownies','cakes','livraison'][i] === cat);
+  });
+  document.getElementById('catalog').scrollIntoView({behavior:'smooth', block:'start'});
 };
 
-let curP = '', curPr = '';
-
-/* --- Taux de change PEN → EUR (temps réel) --- */
-let eurRate = null;
-async function fetchEurRate() {
-  try {
-    const res = await fetch('https://open.er-api.com/v6/latest/PEN');
-    const data = await res.json();
-    if(data.rates?.EUR) {
-      eurRate = data.rates.EUR;
-      // Si on est déjà en FR, re-render avec le bon taux
-      if(currentLang === 'fr' && cfg.products?.length) renderCards();
-    }
-  } catch(e) { console.warn('EUR rate unavailable:', e); }
-}
-
-/* --- Convertit un prix soles → euros arrondi au supérieur --- */
-function convertPrice(priceStr) {
-  if(currentLang !== 'fr' || !eurRate) return priceStr;
-  const suffix = (priceStr.match(/\([^)]+\)/) || [''])[0];
-  let base = priceStr.replace('S/.','').replace(suffix,'').trim();
-  base = base.replace(/\d+(\.\d+)?/g, n => Math.ceil(parseFloat(n) * eurRate));
-  return base.trim() + ' €' + (suffix ? ' ' + suffix : '');
-}
-
-/* --- Load from Firestore --- */
-async function loadFromFirestore() {
-  try {
-    const [mainSnap, galSnap] = await Promise.all([
-      getDoc(doc(db,'config','main')),
-      getDoc(doc(db,'config','gallery'))
-    ]);
-    if(mainSnap.exists()) {
-      const data = mainSnap.data();
-      cfg = Object.assign({}, cfg, data);
-      if(!cfg.products || !cfg.products.length) cfg.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    }
-    if(galSnap.exists() && galSnap.data().photos?.length) {
-      renderGallery(galSnap.data().photos);
-    }
-  } catch(e) { console.warn('Firestore:', e); }
-  applyUI();
-  const loader = document.getElementById('app-loader');
-  loader.classList.add('hide');
-  setTimeout(() => loader.style.display = 'none', 600);
-}
-
-function renderGallery(photos) {
-  const grid = document.getElementById('gallery-grid');
-  if(!photos || !photos.length) return;
-  grid.innerHTML = photos.map((p,i) => `
-    <div class="gal-item rv" onclick="openLB(${i})">
-      <img src="${p.url}" alt="${p.caption||'Creación Petit Bonheur'}" loading="lazy">
-      ${p.caption ? `<div class="gal-item-caption">${p.caption}</div>` : ''}
-    </div>`).join('');
-  window._galleryPhotos = photos;
-  initReveal();
-}
-
-window.openLB = function(i) {
-  const p = window._galleryPhotos[i];
-  document.getElementById('lb-img').src = p.url;
-  document.getElementById('lb-caption').textContent = p.caption || '';
-  document.getElementById('lightbox').classList.add('open');
-  document.body.style.overflow = 'hidden';
-};
-window.closeLB = function() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-};
-
-/* --- Apply logo --- */
-function applyLogo(url) {
-  ['hero-logo-img','nav-logo-img'].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) { el.src = url; el.style.display = 'block'; }
-  });
-  ['hero-logo-fb','nav-logo-fb'].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.style.display = 'none';
-  });
-}
-
-/* --- Apply profile photo --- */
-function applyProfile(url) {
-  const ai = document.getElementById('about-logo-img');
-  if(ai) { ai.src = url; ai.style.display = 'block'; }
-  document.getElementById('about-logo-fb').style.display = 'none';
-  const pos = cfg.profilePos || {x:0, y:0};
-  if(ai) ai.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
-}
-
-/* --- Apply default logo.png if no Firebase override --- */
-function applyDefaultLogo() {
-  ['hero-logo-img','nav-logo-img','about-logo-img'].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) { el.src = 'logo.png'; el.style.display = 'block'; }
-  });
-  ['hero-logo-fb','nav-logo-fb','about-logo-fb'].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.style.display = 'none';
-  });
-}
-
-/* --- Apply all UI --- */
-function applyUI() {
-  // Use Firebase image if set, otherwise keep logo.png as default
-  if(cfg.logoUrl) applyLogo(cfg.logoUrl);
-  if(cfg.profileUrl) applyProfile(cfg.profileUrl);
-  // If no images in Firebase, logo.png is already set in HTML (no override needed)
-
-  document.getElementById('about-name-txt').textContent = cfg.nom;
-  document.getElementById('about-script-txt').textContent = cfg.script;
-  document.getElementById('nosotros-sub').textContent = cfg.nosub;
-  document.getElementById('about-bio').textContent = cfg.bio;
-  document.getElementById('about-tags-wrap').innerHTML = cfg.tags.split(',').map(t => '<span class="atag">'+t.trim()+'</span>').join('');
-  document.getElementById('about-loc').textContent = '📍 ' + cfg.loc;
-
-  const igUrl = 'https://www.instagram.com/' + cfg.ig;
-  const waUrl = 'https://wa.me/' + cfg.wa;
-  const waMsg = encodeURIComponent('Hola Mila! 🌸 Quiero hacer un pedido');
-
-  document.getElementById('about-ig').href = igUrl;
-  document.getElementById('about-ig').textContent = '📸 @' + cfg.ig;
-  document.getElementById('about-wa').href = waUrl;
-
-  // WA buttons
-  const setWA = (id, isBtn) => {
-    const el = document.getElementById(id);
-    if(!el) return;
-    if(isBtn) el.onclick = () => window.open(waUrl + '?text=' + waMsg, '_blank');
-    else { el.href = waUrl + '?text=' + waMsg; el.target = '_blank'; }
-  };
-  setWA('hero-wa-btn', false);
-  setWA('nav-wa', false);
-  setWA('float-wa', false);
-  setWA('p-wa-btn', true);
-
-  document.getElementById('p-ig-btn').href = igUrl;
-  document.getElementById('footer-ig').href = igUrl;
-
+window.filterCat = function(tag) {
+  activeChip = tag;
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
   renderCards();
-  setLang(currentLang);
-}
+};
 
+/* ── CARDS ── */
 function renderCards() {
-  const btnTxt = TRANS[currentLang].cardBtn;
-  document.getElementById('products-grid').innerHTML = cfg.products.map((p, i) => `
-    <div class="card rv rv-d${(i % 3) + 1}" onclick="openModal(${i})">
-      ${i === 0 ? '<div class="card-badge">✦ Especial</div>' : ''}
-      <div class="card-photo">
-        <img src="${p.photo || ''}" alt="${p.name}" onerror="this.style.display='none'">
-        <div class="cpo"></div>
+  const grid = document.getElementById('products-grid');
+  if (!grid) return;
+  const prods = activeChip === 'all' ? cfg.products : cfg.products.filter(p => p.tag === activeChip);
+  grid.innerHTML = prods.map((p, i) => {
+    const originalIndex = cfg.products.indexOf(p);
+    const pname = p['name_'+lang] || p.name || '';
+    return `
+    <div class="card rv" onclick="openModal(${originalIndex})">
+      <div class="card-name">${pname}</div>
+      <div class="card-img">
+        <img src="${p.photo||''}" alt="${pname}" loading="lazy" onerror="this.style.display='none'">
       </div>
-      <div class="card-body">
-        <div class="card-tag">${p.tag}</div>
-        <div class="card-name">${p.name}</div>
-        <div class="card-desc">${p.desc}</div>
-        <div class="card-foot">
-          <span class="card-price">${convertPrice(p.price)}</span>
-          <button class="card-btn" onclick="event.stopPropagation();openModal(${i})">${btnTxt}</button>
-        </div>
-      </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   initReveal();
 }
 
-/* --- Modal --- */
+/* ── MODAL ── */
 window.openModal = function(i) {
-  const p = cfg.products[i];
-  curP = p.name; curPr = convertPrice(p.price);
-  document.getElementById('modal-p').textContent = p.name + ' — ' + curPr;
+  curProd = cfg.products[i];
+  document.getElementById('m-prod').textContent = (curProd['name_'+lang]||curProd.name) + ' — ' + convertPrice(curProd.price);
   ['m-nom','m-fecha','m-det'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 };
-window.closeModal = function() { document.getElementById('modal').classList.remove('open'); };
-
-function buildMsg() {
+window.closeModal = function() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+};
+window.envWA = function() {
+  if (!curProd) return;
   const n = document.getElementById('m-nom').value || '?';
   const f = document.getElementById('m-fecha').value;
   const d = document.getElementById('m-det').value;
-  return TRANS[currentLang].waMsgFull(n, curP, curPr, f, d);
-}
-window.envWA = function() {
-  window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(buildMsg()), '_blank');
+  const msg = T[lang].waMsg([n, curProd['name_'+lang]||curProd.name, convertPrice(curProd.price), f, d]);
+  window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank');
   closeModal();
 };
 window.envIG = function() {
@@ -1193,8 +1142,99 @@ window.envIG = function() {
   closeModal();
 };
 
-fetchEurRate();
-loadFromFirestore();
+/* ── LANG ── */
+window.setLang = function(l) {
+  lang = l;
+  try { localStorage.setItem('pb-lang', l) } catch {}
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('lang-' + l)?.classList.add('active');
+  document.documentElement.lang = l;
+  applyLang();
+};
+function applyLang() {
+  const t = T[lang];
+  const g = id => document.getElementById(id) || {};
+  g('nav-sub').textContent = t.navSub;
+  g('nav-wa-txt').textContent = t.navWa;
+  g('hero-ey').textContent = t.heroEy;
+  g('htag1').textContent = t.htag1; g('htag2').textContent = t.htag2; g('htag3').textContent = t.htag3;
+  g('hero-btn1').textContent = t.heroBtn1; g('hero-scroll-txt').textContent = t.heroScroll;
+  g('s1').textContent = t.s1; g('s2').textContent = t.s2; g('s3').textContent = t.s3; g('s4').textContent = t.s4;
+  g('cat-ey').textContent = t.catEy; g('cat-title').textContent = t.catTitle; g('cat-sub').textContent = t.catSub;
+  g('ped-ey').textContent = t.pedEy; g('ped-title').textContent = t.pedTitle; g('ped-sub').textContent = t.pedSub;
+  g('st1').textContent = t.st1; g('sd1').textContent = t.sd1;
+  g('st2').textContent = t.st2; g('sd2').textContent = t.sd2;
+  g('st3').textContent = t.st3; g('sd3').textContent = t.sd3;
+  g('ped-wa-btn').textContent = t.pedWa; g('ped-ig-btn').textContent = t.pedIg;
+  g('ab-ey').textContent = t.abEy;
+  g('ft1').textContent = t.ft1; g('ft2').textContent = t.ft2; g('ft3').textContent = t.ft3;
+  g('ft-copy').textContent = t.ftCopy;
+  g('m-title').textContent = t.mTitle;
+  g('ml1').textContent = t.ml1; g('m-nom').placeholder = t.mPh1;
+  g('ml2').textContent = t.ml2;
+  g('ml3').textContent = t.ml3; g('m-det').placeholder = t.mPh3;
+  renderCards(); renderChips();
+}
+
+/* ── APPLY CONFIG ── */
+function applyConfig() {
+  const waUrl = 'https://wa.me/' + cfg.wa;
+  const waMsg = encodeURIComponent(T[lang].waHello);
+  const full = waUrl + '?text=' + waMsg;
+  const igUrl = 'https://www.instagram.com/' + cfg.ig;
+  document.getElementById('hero-wa').href = full;
+  document.getElementById('nav-wa-btn').href = full;
+  document.getElementById('float-wa').href = full;
+  document.getElementById('ab-wa').href = full;
+  document.getElementById('ab-ig').href = igUrl;
+  document.getElementById('ab-ig').textContent = '📸 @' + cfg.ig;
+  document.getElementById('ft-ig').href = igUrl;
+  document.getElementById('ab-loct').textContent = '📍 ' + cfg.loc;
+  document.getElementById('ab-bio').textContent = cfg.bio;
+  document.getElementById('ab-name').textContent = cfg.nom;
+  document.getElementById('ab-loc').textContent = '📍 ' + cfg.loc;
+  document.getElementById('ab-chips').innerHTML = cfg.tags.split(',').map(t => `<span class="about-chip">${t.trim()}</span>`).join('');
+  document.getElementById('ped-wa-btn').onclick = () => window.open(full, '_blank');
+  if (cfg.logoUrl) {
+    ['hero-logo-img','about-photo-img'].forEach(id => { const el = document.getElementById(id); if (el) el.src = cfg.logoUrl });
+    document.querySelectorAll('.nav-logo-ring img, .l-logo img').forEach(el => el.src = cfg.logoUrl);
+  }
+  renderCards();
+  renderChips();
+  applyLang();
+}
+
+/* ── LOAD FIRESTORE ── */
+function hideLoader() {
+  const loader = document.getElementById('loader');
+  loader.classList.add('hide');
+  setTimeout(() => loader.hidden = true, 600);
+}
+
+// Afficher immédiatement avec les produits par défaut
+cfg.products = DEFAULT_PRODUCTS;
+applyConfig();
+hideLoader();
+initReveal();
+
+// Essayer Firebase en arrière-plan (mise à jour si disponible)
+(async () => {
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+    const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+    const app = initializeApp(FB_CFG);
+    const db = getFirestore(app);
+    const snap = await getDoc(doc(db, 'config', 'main'));
+    if (snap.exists()) {
+      const d = snap.data();
+      cfg = { ...cfg, ...d };
+      if (!cfg.products?.length || !cfg.products[0]?.name_fr) cfg.products = DEFAULT_PRODUCTS;
+      applyConfig();
+      renderCards();
+      renderChips();
+    }
+  } catch {}
+})();
 </script>
 </body>
 </html>
