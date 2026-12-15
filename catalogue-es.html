@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petit Bonheur — Catálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #f0e4ea;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 12px 48px;
+  gap: 20px;
+  min-height: 100vh;
+}
+
+/* ───── PAGE CARDS ───── */
+.pdf-page {
+  width: 100%;
+  max-width: 450px;
+  background: #fdf2f6;
+  border-radius: 22px;
+  padding: 22px 18px 14px;
+  position: relative;
+}
+
+.corner {
+  position: absolute;
+  font-size: 15px;
+  color: #d4a0b4;
+  line-height: 1;
+  pointer-events: none;
+}
+.corner.tl { top: 10px; left: 14px; }
+.corner.tr { top: 10px; right: 14px; }
+.corner.bl { bottom: 10px; left: 14px; }
+.corner.br { bottom: 10px; right: 14px; }
+
+/* ───── BRAND HEADER ───── */
+.page-header { text-align: center; margin-bottom: 2px; }
+.page-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3d1f28;
+  letter-spacing: 0.08em;
+}
+.page-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 11px;
+  color: #c08099;
+  margin-top: 1px;
+}
+
+/* ───── SECTION TITLE ───── */
+.section-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c4607a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 12px 0 14px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ───── PRODUCT CARDS ───── */
+.product-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 8px rgba(60,20,30,.07);
+}
+.product-card:last-of-type { margin-bottom: 0; }
+
+.product-card img {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.product-info {
+  padding: 12px 16px 14px;
+  text-align: center;
+}
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3d1f28;
+  margin-bottom: 7px;
+}
+.product-desc {
+  font-size: 11.5px;
+  color: #6b3f52;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ───── PAGE FOOTER ───── */
+.page-footer {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #b07888;
+}
+
+/* ───── COVER PAGES ───── */
+.cover-page {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(60,20,30,.10);
+}
+.cover-page img {
+  width: 100%;
+  display: block;
+}
+
+/* ───── HTML SECTION COVERS ───── */
+.html-cover {
+  width: 100%;
+  max-width: 450px;
+  background: #f9bece;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 16px rgba(60,20,30,.10);
+}
+.html-cover .cover-photo-top {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.html-cover .cover-photo-bottom {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+  margin-top: auto;
+}
+.cover-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  text-align: center;
+  gap: 6px;
+}
+.cover-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a2535;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cover-hr {
+  width: 60px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c47090;
+  font-size: 14px;
+  justify-content: center;
+}
+.cover-hr::before,
+.cover-hr::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #c47090;
+}
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #3d1f28;
+  line-height: 1.1;
+}
+.cover-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #c47090;
+  margin-top: 4px;
+}
+
+/* ───── BROWNIE CARDS (horizontal layout) ───── */
+.brownie-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 8px rgba(60,20,30,.07);
+  display: flex;
+  align-items: stretch;
+  min-height: 110px;
+}
+.brownie-info {
+  flex: 1;
+  padding: 14px 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.brownie-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3d1f28;
+  margin-bottom: 3px;
+}
+.brownie-qty {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c4607a;
+  margin-bottom: 7px;
+}
+.brownie-desc {
+  font-size: 11px;
+  color: #6b3f52;
+  line-height: 1.55;
+  font-weight: 300;
+}
+.brownie-photo {
+  width: 140px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0 14px 14px 0;
+}
+
+/* ───── GOURMAND BOX (full-width big card) ───── */
+.gourmand-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(60,20,30,.07);
+}
+.gourmand-title-bar {
+  padding: 12px 16px 10px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #3d1f28;
+}
+.gourmand-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+.gourmand-info {
+  padding: 12px 16px 14px;
+  text-align: center;
+}
+.gourmand-desc {
+  font-size: 12px;
+  color: #6b3f52;
+  line-height: 1.65;
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+.gourmand-note {
+  font-size: 11px;
+  color: #c4607a;
+  font-style: italic;
+}
+
+/* ───── CAKE CARDS (big photo) ───── */
+.cake-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 8px rgba(60,20,30,.07);
+}
+.cake-card img {
+  width: 100%;
+  height: 215px;
+  object-fit: cover;
+  display: block;
+}
+.cake-info {
+  padding: 12px 16px 14px;
+  text-align: center;
+}
+.cake-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #3d1f28;
+  margin-bottom: 7px;
+}
+.cake-desc {
+  font-size: 11.5px;
+  color: #6b3f52;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ───── NOTE FOOTER ───── */
+.note-footer {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #c4607a;
+  font-style: italic;
+}
+
+/* ───── DELIVERY TABLE PAGE ───── */
+.delivery-page {
+  width: 100%;
+  max-width: 450px;
+  background: #fdf2f6;
+  border-radius: 22px;
+  padding: 22px 18px 20px;
+  position: relative;
+}
+.delivery-section {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 6px rgba(60,20,30,.06);
+}
+.delivery-section-title {
+  background: #f5e0e8;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5a2535;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.delivery-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.delivery-table th {
+  font-size: 9px;
+  font-weight: 700;
+  color: #9a5060;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 8px 12px 6px;
+  text-align: left;
+  border-bottom: 1px solid #f0dde6;
+}
+.delivery-table th:last-child { text-align: right; }
+.delivery-table td {
+  padding: 9px 12px;
+  font-size: 11px;
+  color: #3d1f28;
+  border-bottom: 1px solid #f8eef3;
+  vertical-align: middle;
+}
+.delivery-table td:last-child { text-align: right; font-weight: 600; }
+.delivery-table tr:last-child td { border-bottom: none; }
+.delivery-table .sub-label {
+  font-size: 10px;
+  color: #9a7080;
+  display: block;
+  font-weight: 300;
+}
+.delivery-table .amount { white-space: nowrap; }
+.delivery-row-header td {
+  font-weight: 600;
+  padding-top: 6px;
+}
+.delivery-note {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+  font-size: 11px;
+  color: #6b3f52;
+  line-height: 1.6;
+  box-shadow: 0 1px 6px rgba(60,20,30,.06);
+}
+.delivery-note strong { font-weight: 700; display: block; margin-bottom: 4px; }
+.delivery-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c4607a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 10px 0 14px;
+}
+.delivery-subtitle {
+  text-align: center;
+  font-size: 11.5px;
+  color: #6b3f52;
+  margin-bottom: 14px;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PORTADA
+══════════════════════════════════════════ -->
+<div class="html-cover" style="background: #f8e8ef; min-height:460px; justify-content:center; align-items:center;">
+  <div class="cover-center" style="padding: 0; gap: 12px;">
+    <div style="font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:#3d1f28; letter-spacing:0.14em;">PETIT BONHEUR</div>
+    <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:13px; color:#9a4060; letter-spacing:0.04em;">by Mila</div>
+    <div style="width:60px; height:1px; background:#c47090; margin:8px 0;"></div>
+    <div style="font-size:40px;">🧁</div>
+    <div style="width:60px; height:1px; background:#c47090; margin:8px 0;"></div>
+    <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:19px; color:#c47090;">Dulces Momentos</div>
+    <div style="margin-top:8px; font-size:10px; color:#b07080; letter-spacing:0.06em; text-transform:uppercase;">CATÁLOGO</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NYC COOKIES XL — PORTADA DE SECCIÓN
+══════════════════════════════════════════ -->
+<div class="cover-page">
+  <img src="catalogue/page_02.jpg" alt="NYC Cookies XL">
+</div>
+
+<!-- ══════════════════════════════════════════
+     NYC XL — SABORES TRADICIONALES (1)
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES TRADICIONALES</div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_choc_noir.jpg" alt="NYC Chocolate Negro" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Chocolate Negro</div>
+      <div class="product-desc">Una cookie generosa con bordes dorados y crujientes, con un centro suave repleto de grandes trozos de chocolate negro. Un toque de amargor que equilibra la dulzura de la masa.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_cafe.jpg" alt="NYC Café" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Café</div>
+      <div class="product-desc">Una cookie de café, suave por dentro y ligeramente crujiente por los bordes, con generosos trozos de chocolate negro.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- NYC XL — SABORES TRADICIONALES (2) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES TRADICIONALES</div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_choc_lait.jpg" alt="NYC Chocolate con Leche" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Chocolate con Leche</div>
+      <div class="product-desc">Una cookie con bordes dorados y centro suave, repleta de generosos trozos de chocolate con leche que se funden en la boca.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_choc_blanc.jpg" alt="NYC Chocolate Blanco" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Chocolate Blanco</div>
+      <div class="product-desc">Bajo sus bordes dorados y crujientes, un centro suave repleto de generosos trozos de chocolate blanco, dulce y cremoso.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NYC XL — SABORES GOURMANDS
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES GOURMANDS</div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_brownie.jpg" alt="NYC Brownie" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Brownie</div>
+      <div class="product-desc">Generosos trozos de brownie fundente se esconden en toda la masa. En cada bocado, la suavidad de la cookie se encuentra con la intensidad del chocolate.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_mms.jpg" alt="NYC M&M's" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC M&amp;M's</div>
+      <div class="product-desc">Los M&amp;M's de cacahuete crujen al morderlos. Su cobertura colorida y dulce se combina con el ligero amargor de los trozos de chocolate negro.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NYC XL — SABORES SIGNATURE (1)
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES SIGNATURE</div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_biscoff.jpg" alt="NYC Biscoff" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Biscoff</div>
+      <div class="product-desc">El especuloos en dos texturas. Primero, los trozos crujientes de galletas Biscoff en la masa, luego un corazón fundente de crema de especuloos con notas de caramelo y canela.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_tiramisu.jpg" alt="NYC Tiramisú" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Tiramisú</div>
+      <div class="product-desc">El tiramisú para morder. Una masa con delicadas notas de café envuelve un generoso corazón de crema de tiramisú, suave y cremosa.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- NYC XL — SABORES SIGNATURE (2) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES SIGNATURE</div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_kinder.jpg" alt="NYC Kinder Country" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Kinder Country</div>
+      <div class="product-desc">Un guiño a las meriendas de la infancia. Los trozos de Kinder Country aportan el crujiente de los cereales inflados, mientras que los generosos trozos de chocolate con leche se funden en la boca.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/nyc_brigadeiro.jpg" alt="NYC Brigadeiro Ruby" style="object-position:center 20%;">
+    <div class="product-info">
+      <div class="product-name">NYC Brigadeiro Ruby</div>
+      <div class="product-desc">Un corazón cremoso de brigadeiro de frutos rojos aporta un toque ácido que combina con la dulzura de los trozos de chocolate blanco.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MINI NYC COOKIES — PORTADA DE SECCIÓN
+══════════════════════════════════════════ -->
+<div class="cover-page">
+  <img src="catalogue/page_08.jpg" alt="Mini NYC Cookies">
+</div>
+
+<!-- ══════════════════════════════════════════
+     MINI — SABORES TRADICIONALES (1)
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES TRADICIONALES</div>
+  <div class="product-card">
+    <img src="photos_clean/mini_choc_noir.jpg" alt="Mini NYC Chocolate Negro" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Chocolate Negro</div>
+      <div class="product-desc">Una cookie generosa con bordes dorados y crujientes, con un centro suave repleto de grandes trozos de chocolate negro. Un toque de amargor que equilibra la dulzura de la masa.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/mini_cafe.jpg" alt="Mini NYC Café" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Café</div>
+      <div class="product-desc">Una cookie de café, suave por dentro y ligeramente crujiente por los bordes, con generosos trozos de chocolate negro.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- MINI — SABORES TRADICIONALES (2) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES TRADICIONALES</div>
+  <div class="product-card">
+    <img src="photos_clean/mini_choc_lait.jpg" alt="Mini NYC Chocolate con Leche" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Chocolate con Leche</div>
+      <div class="product-desc">Una cookie con bordes dorados y centro suave, repleta de generosos trozos de chocolate con leche que se funden en la boca.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/mini_choc_blanc.jpg" alt="Mini NYC Chocolate Blanco" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Chocolate Blanco</div>
+      <div class="product-desc">Bajo sus bordes dorados y crujientes, un centro suave repleto de generosos trozos de chocolate blanco, dulce y cremoso.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MINI — SABORES GOURMANDS
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES GOURMANDS</div>
+  <div class="product-card">
+    <img src="photos_clean/mini_brownie.jpg" alt="Mini NYC Brownie" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Brownie</div>
+      <div class="product-desc">Generosos trozos de brownie fundente se esconden en toda la masa. En cada bocado, la suavidad de la cookie se encuentra con la intensidad del chocolate.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/mini_mms.jpg" alt="Mini NYC M&M's" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC M&amp;M's</div>
+      <div class="product-desc">Los M&amp;M's de cacahuete crujen al morderlos. Su cobertura colorida y dulce se combina con el ligero amargor de los trozos de chocolate negro.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MINI — SABORES SIGNATURE
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">SABORES SIGNATURE</div>
+  <div class="product-card">
+    <img src="photos_clean/mini_biscoff.jpg" alt="Mini NYC Biscoff" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Biscoff</div>
+      <div class="product-desc">El especuloos en dos texturas. Trozos crujientes de galletas Biscoff en la masa y un corazón fundente de crema de especuloos con notas de caramelo y canela.</div>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="photos_clean/mini_brigadeiro.jpg" alt="Mini NYC Brigadeiro Ruby" style="object-position:center 40%;">
+    <div class="product-info">
+      <div class="product-name">Mini NYC Brigadeiro Ruby</div>
+      <div class="product-desc">Un corazón cremoso de brigadeiro de frutos rojos aporta un toque ácido que combina con la dulzura de los trozos de chocolate blanco.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BROWNIES — PORTADA DE SECCIÓN
+══════════════════════════════════════════ -->
+<div class="cover-page">
+  <img src="catalogue/page_13.jpg" alt="Brownies">
+</div>
+
+<!-- ══════════════════════════════════════════
+     BROWNIES — PRODUCTOS
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+
+  <div class="brownie-card">
+    <div class="brownie-info">
+      <div class="brownie-name">Mini brownies</div>
+      <div class="brownie-qty">Caja de 8 unidades</div>
+      <div class="brownie-desc">Pequeños bocados fundentes, bañados en fudge de chocolate.</div>
+    </div>
+    <img class="brownie-photo" src="photos_clean/brownies_mini.jpg" alt="Mini brownies">
+  </div>
+
+  <div class="brownie-card">
+    <div class="brownie-info">
+      <div class="brownie-name">Dúo de brownies</div>
+      <div class="brownie-qty">Caja de 2 porciones grandes</div>
+      <div class="brownie-desc">Para disfrutar entre dos, hasta la última miga.</div>
+    </div>
+    <img class="brownie-photo" src="photos_clean/brownie_duo.jpg" alt="Dúo de brownies">
+  </div>
+
+  <div class="brownie-card">
+    <div class="brownie-info">
+      <div class="brownie-name">Brownie para compartir</div>
+      <div class="brownie-qty">9 porciones</div>
+      <div class="brownie-desc">Un gran brownie para disfrutar en familia o con amigos.</div>
+    </div>
+    <img class="brownie-photo" src="photos_clean/brownie_partager.jpg" alt="Brownie para compartir">
+  </div>
+
+  <div class="note-footer">Coberturas a elegir, con suplemento.</div>
+  <div class="page-footer" style="margin-top:8px;">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BROWNIES — VERSIÓN GOURMAND (9 p)
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">Versión Gourmand</div>
+  <div class="gourmand-card">
+    <div class="gourmand-title-bar">Caja de 9 porciones</div>
+    <img src="photos_clean/brownie_gourmand.jpg" alt="Versión Gourmand 9p" style="object-position:center;">
+    <div class="gourmand-info">
+      <div class="gourmand-desc">Brownies fundentes para deleitar a toda la mesa.</div>
+      <div class="gourmand-desc">Para el baño, elige entre el fudge de chocolate, la salsa de especuloos y el caramelo salado.</div>
+      <div class="gourmand-note">Toppings opcionales. El suplemento varía según tu selección.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- BROWNIES — VERSIÓN GOURMAND (16 mini) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="section-title">Versión Gourmand</div>
+  <div class="gourmand-card">
+    <div class="gourmand-title-bar">Caja de 16 mini porciones</div>
+    <img src="photos_clean/brownie_gourmand.jpg" alt="Versión Gourmand 16p" style="height:240px; object-fit:cover; display:block; width:100%;">
+    <div class="gourmand-info">
+      <div class="gourmand-desc">Brownies fundentes para deleitar a toda la mesa.</div>
+      <div class="gourmand-desc">Para el baño, elige entre el fudge de chocolate, la salsa de especuloos y el caramelo salado.</div>
+      <div class="gourmand-note">Toppings opcionales. El suplemento varía según tu selección.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CAKES — PORTADA DE SECCIÓN
+══════════════════════════════════════════ -->
+<div class="html-cover" style="min-height:460px;">
+  <img src="photos_clean/cake_orange_grec.jpg" alt="" style="width:100%; height:200px; object-fit:cover; object-position:center 30%; display:block;">
+  <div class="cover-center" style="flex:1; background:#f9bece;">
+    <div class="cover-label">PETIT BONHEUR</div>
+    <div style="display:flex; align-items:center; gap:8px; color:#c47090; width:120px;">
+      <span style="flex:1; height:1px; background:#c47090; display:block;"></span>
+      <span style="font-size:12px;">✿</span>
+      <span style="flex:1; height:1px; background:#c47090; display:block;"></span>
+    </div>
+    <div class="cover-title" style="font-size:32px; line-height:1.1;">Cakes<br><span style="font-size:22px; font-style:italic;">a la peruana</span></div>
+    <div class="cover-sub">Dulces Momentos</div>
+  </div>
+  <img src="photos_clean/cake_chocolat.jpg" alt="" style="width:100%; height:200px; object-fit:cover; object-position:center 30%; display:block;">
+</div>
+
+<!-- ══════════════════════════════════════════
+     CAKES — PRODUCTOS (1)
+══════════════════════════════════════════ -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_orange_grec.jpg" alt="Cake de yogur griego con naranja">
+    <div class="cake-info">
+      <div class="cake-name">Cake de yogur griego con naranja</div>
+      <div class="cake-desc">El yogur griego le da a este cake una miga tierna y esponjosa. La naranja aporta una nota fresca y delicadamente ácida.</div>
+    </div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_orange.jpg" alt="Cake de naranja">
+    <div class="cake-info">
+      <div class="cake-name">Cake de naranja</div>
+      <div class="cake-desc">Bajo su cremoso glaseado de queso fresco y naranja, este cake revela una miga esponjosa con aroma a cítricos.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- CAKES — PRODUCTOS (2) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_citron.jpg" alt="Cake de limón y arándanos">
+    <div class="cake-info">
+      <div class="cake-name">Cake de limón y arándanos</div>
+      <div class="cake-desc">Los arándanos se esconden en una miga esponjosa perfumada con limón. Un glaseado de limón aporta el toque final, dulce y ácido.</div>
+    </div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_vanille.jpg" alt="Cake de yogur y vainilla">
+    <div class="cake-info">
+      <div class="cake-name">Cake de yogur y vainilla</div>
+      <div class="cake-desc">Una fina corteza dorada da paso a una miga esponjosa de yogur, delicadamente perfumada con vainilla.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- CAKES — PRODUCTOS (3) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_pepites.jpg" alt="Cake de pepitas de chocolate">
+    <div class="cake-info">
+      <div class="cake-name">Cake de pepitas de chocolate</div>
+      <div class="cake-desc">El yogur griego le da a la miga toda su esponjosidad. Bajo un velo de azúcar glass, cada rebanada revela generosas pepitas de chocolate.</div>
+    </div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_chocolat.jpg" alt="Cake de chocolate">
+    <div class="cake-info">
+      <div class="cake-name">Cake de chocolate</div>
+      <div class="cake-desc">Una cremosa ganache de chocolate cubre la parte superior del cake y cae por los bordes. Bajo esta capa fundente, la miga es tierna e intensamente achocolatada.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- CAKES — PRODUCTO (4) -->
+<div class="pdf-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="cake-card">
+    <img src="photos_clean/cake_carottes.jpg" alt="Cake de zanahoria y frutos secos" style="height:280px;">
+    <div class="cake-info">
+      <div class="cake-name">Cake de zanahoria y frutos secos</div>
+      <div class="cake-desc">Los trozos de frutos secos aportan crujiente a la esponjosa miga de zanahoria. Un glaseado de queso fresco cubre la parte superior.</div>
+    </div>
+  </div>
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ENVÍOS — PORTADA
+══════════════════════════════════════════ -->
+<div class="html-cover" style="min-height:420px;">
+  <img src="catalogue/page_26.jpg" alt="Envíos" style="width:100%; height:420px; object-fit:cover; object-position:center; display:block; filter:brightness(0.85);">
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:rgba(249,190,206,0.35);">
+    <div class="cover-label" style="color:#5a2535; text-shadow:0 1px 4px rgba(255,255,255,.6);">PETIT BONHEUR</div>
+    <div style="display:flex; align-items:center; gap:8px; color:#8a3050; width:100px;">
+      <span style="flex:1; height:1px; background:#8a3050; display:block;"></span>
+      <span style="font-size:12px;">✿</span>
+      <span style="flex:1; height:1px; background:#8a3050; display:block;"></span>
+    </div>
+    <div class="cover-title" style="color:#3d1f28; font-size:38px; text-shadow:0 1px 8px rgba(255,255,255,.5);">Envíos</div>
+    <div class="cover-sub" style="color:#8a3050;">Dulces Momentos</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ENVÍOS LOCALES
+══════════════════════════════════════════ -->
+<div class="delivery-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header" style="margin-bottom:0;">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="delivery-title">ENTREGAS LOCALES</div>
+  <div class="delivery-subtitle">Niza y alrededores</div>
+
+  <div class="delivery-section">
+    <table class="delivery-table">
+      <tr>
+        <th>ZONA</th>
+        <th>GASTOS DE ENVÍO</th>
+      </tr>
+      <tr>
+        <td>Niza</td>
+        <td class="amount">5 €</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Municipios cercanos</strong>
+          <span class="sub-label">Saint-Laurent-du-Var, Cagnes-sur-Mer,<br>Villefranche-sur-Mer y La Trinité</span>
+        </td>
+        <td class="amount">8 €</td>
+      </tr>
+      <tr>
+        <td>Otros municipios de los Alpes Marítimos</td>
+        <td class="amount" style="font-size:10px; white-space:normal;">Contáctanos</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="delivery-section">
+    <div class="delivery-section-title">PUNTO DE RECOGIDA</div>
+    <table class="delivery-table">
+      <tr>
+        <td><strong>Nice Nord</strong></td>
+        <td class="amount" style="font-weight:400;">Horario a convenir</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="delivery-section">
+    <div class="delivery-section-title">DÍAS DE ENTREGA</div>
+    <table class="delivery-table">
+      <tr>
+        <td><strong>A cargo nuestro</strong></td>
+        <td class="amount" style="font-weight:400;">A convenir</td>
+      </tr>
+      <tr>
+        <td><strong>Por transportista</strong></td>
+        <td class="amount" style="font-weight:400;">De lunes a miércoles</td>
+      </tr>
+    </table>
+    <div style="text-align:center; padding:10px 14px 12px; font-size:9.5px; font-weight:700; color:#c4607a; letter-spacing:0.06em; text-transform:uppercase;">CIERRE DE PEDIDOS</div>
+    <div style="text-align:center; padding:0 14px 14px; font-size:12px; font-weight:700; color:#3d1f28;">Cada sábado por la noche.</div>
+  </div>
+
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ENVÍOS POR TODA FRANCIA
+══════════════════════════════════════════ -->
+<div class="delivery-page">
+  <div class="corner tl">✿</div><div class="corner tr">✿</div>
+  <div class="corner bl">✿</div><div class="corner br">✿</div>
+  <div class="page-header" style="margin-bottom:0;">
+    <div class="page-brand">PETIT BONHEUR</div>
+    <div class="page-tagline">Dulces Momentos</div>
+  </div>
+  <div class="delivery-title">ENVÍOS POR TODA FRANCIA</div>
+  <div class="delivery-subtitle">Nuestros dulces entregados a tu puerta, por toda Francia</div>
+
+  <div class="delivery-section">
+    <table class="delivery-table">
+      <tr>
+        <th>TRANSPORTISTA</th>
+        <th>TARIFA</th>
+        <th style="text-align:right;">PLAZO</th>
+      </tr>
+      <tr>
+        <td>
+          <strong>Shop2Shop</strong>
+          <span class="sub-label">Punto de recogida</span>
+        </td>
+        <td class="amount">Desde 4,50 €</td>
+        <td style="text-align:right; font-size:11px; font-weight:400;">2–4 días</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Mondial Relay</strong>
+          <span class="sub-label">Punto de recogida / Taquilla</span>
+        </td>
+        <td class="amount">Desde 5,99 €</td>
+        <td style="text-align:right; font-size:11px; font-weight:400;">3–5 días</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Colissimo</strong>
+          <span class="sub-label">Punto de recogida</span>
+        </td>
+        <td class="amount">Desde 8,89 €</td>
+        <td style="text-align:right; font-size:11px; font-weight:400;">24–48 h</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Colissimo</strong>
+          <span class="sub-label">A domicilio</span>
+        </td>
+        <td class="amount">Desde 9,59 €</td>
+        <td style="text-align:right; font-size:11px; font-weight:400;">24–48 h</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Chrono Relais 13</strong>
+          <span class="sub-label">Punto de recogida</span>
+        </td>
+        <td class="amount">Desde 8,50 €</td>
+        <td style="text-align:right; font-size:11px; font-weight:400; white-space:nowrap;">Al día siguiente<br>antes de las 18h</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="delivery-section">
+    <div class="delivery-section-title">DÍAS DE EXPEDICIÓN</div>
+    <table class="delivery-table">
+      <tr>
+        <td><strong>Económico</strong></td>
+        <td class="amount" style="font-weight:400;">Salidas los lunes y martes</td>
+      </tr>
+      <tr>
+        <td><strong>Express</strong></td>
+        <td class="amount" style="font-weight:400;">Salidas de lunes a miércoles</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="delivery-note">
+    <strong>Tarifas indicativas para un paquete de hasta 1 kg.</strong>
+    El precio final depende del peso, las dimensiones y el destino.
+  </div>
+
+  <div class="page-footer">📷 @petitbonheurb</div>
+</div>
+
+</body>
+</html>
