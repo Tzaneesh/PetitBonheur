@@ -340,17 +340,85 @@ h1.hero-h1 {
 .cat-tab:hover:not(.active) { border-color: var(--rose); color: var(--rose) }
 .catalogue-pages {
   display: none;
-  max-width: 600px; margin: 0 auto;
-  padding-inline: max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
-  padding-top: 1.5rem; padding-bottom: 2rem;
-  flex-direction: column; gap: 20px;
+  flex-direction: column; gap: 12px;
+  max-width: 540px; margin: 0 auto;
+  padding-inline: max(10px, env(safe-area-inset-left,0px)) max(10px, env(safe-area-inset-right,0px));
+  padding-top: 1rem; padding-bottom: 2rem;
 }
 .catalogue-pages.active { display: flex; }
+.catalogue-pages.single { max-width: 480px; }
 .catalogue-pages img {
-  width: 100%; border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(30,8,4,.13);
+  width: 100%; border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(30,8,4,.12);
   display: block;
 }
+.prod-grid {
+  display: none; flex-direction: column; gap: 0;
+  max-width: 540px; margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-right,0px));
+  padding-top: 1rem; padding-bottom: 2rem;
+}
+.prod-grid.active { display: flex; }
+.prod-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  font-family: var(--ff-d); font-size: 13px; font-weight: 600; color: var(--fg);
+}
+.prod-item:last-child { border-bottom: none; }
+.prod-item-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); flex-shrink: 0; }
+.prod-item-price { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--cocoa); opacity: .8; white-space: nowrap; }
+.cat-page { background: #fdf2f4; border-radius: 14px; padding: 16px 12px 12px; margin-bottom: 2px; border: 1px solid #f0dde2; width: 100%; box-sizing: border-box; }
+.cp-header { text-align: center; margin-bottom: 10px; }
+.cp-brand { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: #3d1f28; }
+.cp-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 10px; color: #a07080; margin-top: 1px; }
+.cp-section { font-family: var(--ff-b); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #c4607a; text-align: center; margin: 0 0 12px; }
+.cp-prod { background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 8px; box-shadow: 0 1px 6px rgba(60,20,30,.08); width: 100%; }
+.cp-img { width: 100%; height: 170px; object-fit: cover; object-position: center 70%; display: block; }
+.cp-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #3d1f28; text-align: center; padding: 10px 12px 12px; }
+.cp-footer { text-align: center; font-size: 10px; color: #b090a0; margin-top: 6px; font-style: italic; font-family: 'Playfair Display', serif; }
+
+/* ── ES CATALOG — CLEAN REDESIGN ── */
+/* Reset box-shadow/border-radius from .catalogue-pages img for all ES images */
+.es-cover-page img, .es-html-cover img, .es-card img { border-radius:0; box-shadow:none; font-size:0; }
+/* Cover pages: full-width JPEG covers */
+.es-cover-page { width:100%; max-width:480px; border-radius:12px; overflow:hidden; box-shadow:0 2px 14px rgba(60,20,30,.12); }
+.es-cover-page img { width:100%; display:block; }
+/* HTML cover (Cakes) */
+.es-html-cover { width:100%; max-width:480px; background:#f9bece; border-radius:12px; overflow:hidden; position:relative; display:flex; flex-direction:column; box-shadow:0 2px 14px rgba(60,20,30,.12); }
+.es-html-cover .es-cover-center { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 20px; text-align:center; gap:6px; }
+.es-cover-label { font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#5a2535; letter-spacing:.12em; text-transform:uppercase; }
+.es-cover-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:400; color:#3d1f28; line-height:1.1; }
+.es-cover-sub { font-family:'Playfair Display',serif; font-style:italic; font-size:14px; color:#c47090; margin-top:4px; }
+/* Section break: category header */
+.es-section-break { width:100%; max-width:480px; background:#f5dae6; border-radius:12px; padding:16px 20px; text-align:center; box-shadow:0 1px 6px rgba(60,20,30,.08); }
+.es-section-break .esb-brand { font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:#3d1f28; letter-spacing:.14em; text-transform:uppercase; }
+.es-section-break .esb-line { width:36px; height:1px; background:#c47090; margin:7px auto; }
+.es-section-break .esb-title { font-family:'Playfair Display',serif; font-size:13px; font-weight:700; color:#8a2040; text-transform:uppercase; letter-spacing:.10em; }
+/* Product card: one per row, large photo */
+.es-card { width:100%; max-width:480px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(30,8,4,.10); }
+.es-card img { width:100%; height:230px; object-fit:cover; display:block; }
+.es-card-body { padding:14px 18px 16px; text-align:center; }
+.es-card-qty { font-size:10px; font-weight:700; color:#c4607a; text-transform:uppercase; letter-spacing:.08em; margin-bottom:5px; }
+.es-card-name { font-family:'Playfair Display',serif; font-size:17px; font-weight:600; color:#3d1f28; margin-bottom:8px; }
+.es-card-desc { font-size:11px; color:#6b4a5a; line-height:1.65; font-weight:300; }
+.es-card-note { font-size:10px; color:#c4607a; font-style:italic; margin-top:6px; }
+/* Catalog wrapper */
+.es-catalog-wrap { display:flex; flex-direction:column; align-items:center; gap:10px; }
+.es-delivery-title { text-align:center; font-size:13px; font-weight:700; color:#c4607a; text-transform:uppercase; letter-spacing:.08em; margin:10px 0 6px; }
+.es-delivery-sub { text-align:center; font-size:11px; color:#6b3f52; margin-bottom:12px; }
+.es-delivery-section { background:#fff; border-radius:10px; overflow:hidden; margin-bottom:10px; box-shadow:0 1px 5px rgba(60,20,30,.06); }
+.es-delivery-stitle { background:#f5e0e8; padding:8px 12px; text-align:center; font-size:10px; font-weight:700; color:#5a2535; letter-spacing:.08em; text-transform:uppercase; }
+.es-delivery-table { width:100%; border-collapse:collapse; }
+.es-delivery-table th { font-size:9px; font-weight:700; color:#9a5060; letter-spacing:.06em; text-transform:uppercase; padding:7px 11px 5px; text-align:left; border-bottom:1px solid #f0dde6; }
+.es-delivery-table td { padding:8px 11px; font-size:10.5px; color:#3d1f28; border-bottom:1px solid #f8eef3; vertical-align:middle; }
+.es-delivery-table tr:last-child td { border-bottom:none; }
+.es-delivery-table .es-dl-sub { font-size:9.5px; color:#9a7080; display:block; font-weight:300; }
+.es-delivery-table .es-dl-r { text-align:right; font-weight:600; white-space:nowrap; }
+.es-delivery-note { background:#fff; border-radius:10px; padding:10px 12px; text-align:center; font-size:10.5px; color:#6b3f52; line-height:1.6; box-shadow:0 1px 5px rgba(60,20,30,.06); }
+.es-delivery-note strong { font-weight:700; display:block; margin-bottom:3px; }
+.es-cierre { text-align:center; padding:0 12px 12px; font-size:11px; font-weight:700; color:#3d1f28; }
+.es-cierre-label { text-align:center; padding:8px 12px 4px; font-size:9px; font-weight:700; color:#c4607a; letter-spacing:.06em; text-transform:uppercase; }
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(45%, 320px), 1fr));
@@ -584,30 +652,8 @@ footer {
   </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-deco d1"></div>
-  <div class="hero-deco d2"></div>
-  <div class="hero-logo">
-    <img src="logo.png" alt="Petit Bonheur" id="hero-logo-img">
-  </div>
-  <div class="hero-eyebrow" id="hero-ey">Repostería Artesanal · Lima, Perú</div>
-  <h1 class="hero-h1">PETIT BONHEUR</h1>
-  <span class="hero-script">by Mila</span>
-  <div class="hero-tags">
-    <span class="hero-tag" id="htag1">🌸 Hecho con amor</span>
-    <span class="hero-tag" id="htag2">✨ 100% artesanal</span>
-    <span class="hero-tag" id="htag3">🎁 Personalizado</span>
-  </div>
-  <div class="hero-actions">
-    <a href="#catalog" class="btn-primary" id="hero-btn1">🍰 Ver la carta</a>
-    <a href="#" class="btn-wa" id="hero-wa">📱 Pedir ahora</a>
-  </div>
-</section>
-
-
 <!-- CATALOG -->
-<section id="catalog" class="sec" style="padding-top:0">
+<section id="catalog" class="sec" style="padding-top: calc(60px + env(safe-area-inset-top,0px) + 1.5rem)">
   <div class="sec-hd sec-inner rv">
     <span class="sec-eyebrow" id="cat-ey">🍰 La carte</span>
     <h2 class="sec-title" id="cat-title">NOS CRÉATIONS</h2>
@@ -655,142 +701,22 @@ footer {
   </div>
   <div class="cat-tabs-wrap">
     <div class="cat-tabs">
-      <button class="cat-tab active" onclick="showCat('all')">Tout</button>
-      <button class="cat-tab" onclick="showCat('nyc')">NYC Cookies</button>
-      <button class="cat-tab" onclick="showCat('mini')">Mini Cookies</button>
-      <button class="cat-tab" onclick="showCat('brownies')">Brownies</button>
-      <button class="cat-tab" onclick="showCat('cakes')">Cakes</button>
-      <button class="cat-tab" onclick="showCat('livraison')">Livraison</button>
+      <button class="cat-tab active" id="tab-all" onclick="showCat('all')">Catalogue</button>
+      <button class="cat-tab" id="tab-livraison" onclick="showCat('livraison')">Livraison</button>
     </div>
   </div>
 
-  <div class="catalogue-pages active" id="cat-all">
-    <img src="catalogue/page_03.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_04.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_05.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_06.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_07.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_09.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_10.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_11.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_12.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_14.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_15.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_16.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_18.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_19.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_20.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_21.jpg" loading="lazy" alt="">
-  </div>
-
-  <div class="catalogue-pages" id="cat-nyc">
-    <img src="catalogue/page_03.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_04.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_05.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_06.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_07.jpg" loading="lazy" alt="">
-  </div>
-
-  <div class="catalogue-pages" id="cat-mini">
-    <img src="catalogue/page_09.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_10.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_11.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_12.jpg" loading="lazy" alt="">
-  </div>
-
-  <div class="catalogue-pages" id="cat-brownies">
-    <img src="catalogue/page_14.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_15.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_16.jpg" loading="lazy" alt="">
-  </div>
-
-  <div class="catalogue-pages" id="cat-cakes">
-    <img src="catalogue/page_18.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_19.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_20.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_21.jpg" loading="lazy" alt="">
-  </div>
-
-  <div class="catalogue-pages" id="cat-livraison">
-    <img src="catalogue/page_26.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_27.jpg" loading="lazy" alt="">
-    <img src="catalogue/page_28.jpg" loading="lazy" alt="">
-  </div>
+  <div class="catalogue-pages active" id="cat-all"></div>
+  <div class="catalogue-pages single" id="cat-livraison"></div>
 </section>
 
-<!-- HOW TO ORDER -->
-<section id="pedidos" class="sec">
-  <div class="sec-inner">
-    <div class="sec-hd rv">
-      <span class="sec-eyebrow" id="ped-ey">📦 Pedidos</span>
-      <h2 class="sec-title" id="ped-title">¿CÓMO PEDIR?</h2>
-      <p class="sec-sub" id="ped-sub">Simple, rápido y personalizado. Tu pedido especial en 3 pasos.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv rv-d1">
-        <span class="step-ico">🍰</span>
-        <div class="step-num">1</div>
-        <div class="step-title" id="st1">Elige tu producto</div>
-        <div class="step-desc" id="sd1">Explora la carta y encuentra el dulce perfecto para tu ocasión especial.</div>
-      </div>
-      <div class="step rv rv-d2">
-        <span class="step-ico">💬</span>
-        <div class="step-num">2</div>
-        <div class="step-title" id="st2">Escríbenos los detalles</div>
-        <div class="step-desc" id="sd2">Cuéntanos la fecha, sabor, decoración y si necesitas una dedicatoria especial.</div>
-      </div>
-      <div class="step rv rv-d3">
-        <span class="step-ico">✨</span>
-        <div class="step-num">3</div>
-        <div class="step-title" id="st3">¡Listo para ti!</div>
-        <div class="step-desc" id="sd3">Mila confirma tu pedido y lo prepara con amor. Retiro o entrega en Lima.</div>
-      </div>
-    </div>
-    <div class="cta-row rv">
-      <button class="btn-wa" id="ped-wa-btn">📱 Pedir por WhatsApp</button>
-      <a href="https://www.instagram.com/petitbonheurb" target="_blank" class="btn-primary" id="ped-ig-btn">📸 Instagram</a>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="sec">
-  <div class="sec-inner">
-    <div class="about-wrap">
-      <div class="rv rv-d1">
-        <div class="about-photo">
-          <img src="logo.png" alt="Mila" id="about-photo-img">
-        </div>
-      </div>
-      <div class="rv rv-d2">
-        <span class="about-ey" id="ab-ey">Con amor desde Lima</span>
-        <div class="about-name" id="ab-name">PETIT BONHEUR</div>
-        <span class="about-script">by Mila</span>
-        <div class="about-loc" id="ab-loc">📍 Lima, Perú</div>
-        <div class="about-bio" id="ab-bio">Cada dulce que sale de mi cocina está hecho con ingredientes frescos, mucho cuidado y sobre todo, con amor.</div>
-        <div class="about-chips" id="ab-chips">
-          <span class="about-chip">100% Artesanal</span>
-          <span class="about-chip">Sin preservantes</span>
-          <span class="about-chip">Personalizado</span>
-        </div>
-        <div class="about-links">
-          <a href="https://www.instagram.com/petitbonheurb" class="alink alink-ig" target="_blank" id="ab-ig">📸 Instagram</a>
-          <a href="#" class="alink alink-wa" id="ab-wa">📱 WhatsApp</a>
-          <span class="alink alink-loc" id="ab-loct">📍 Lima, Perú</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- FOOTER -->
 <footer>
   <div class="ft-name">PETIT BONHEUR</div>
   <div class="ft-script">by Mila</div>
   <div class="ft-links">
-    <a class="ft-lnk" href="#catalog" id="ft1">Carta</a>
-    <a class="ft-lnk" href="#pedidos" id="ft2">Pedidos</a>
-    <a class="ft-lnk" href="#about" id="ft3">Nosotros</a>
+    <a class="ft-lnk" href="#catalog" id="ft1">Catalogue</a>
     <a class="ft-lnk" href="https://www.instagram.com/petitbonheurb" target="_blank" id="ft-ig">Instagram</a>
   </div>
   <div class="ft-sep"></div>
@@ -854,6 +780,7 @@ const T = {
     ml2:'¿Para cuándo lo necesitas?', ml3:'Detalles del pedido', mPh3:'Sabor, cantidad, dedicatoria...',
     cardBtn:'Pedir →',
     waMsg: n => `Hola Mila! 🌸 Me llamo ${n[0]}.\n\nQuiero pedir: ${n[1]} (${n[2]})`+(n[3]?`\n📅 Para el: ${n[3]}`:'')+( n[4]?`\n✨ Detalles: ${n[4]}`:'')+'\n\n¡Gracias! 🎂',
+    tabAll:'Catálogo', tabLivraison:'Envíos',
     waHello:'Hola Mila! 🌸 Quiero hacer un pedido',
   },
   fr: {
@@ -878,6 +805,7 @@ const T = {
     ml2:"Pour quand en avez-vous besoin ?", ml3:'Détails de la commande', mPh3:'Parfum, quantité, dédicace...',
     cardBtn:'Commander →',
     waMsg: n => `Bonjour Mila ! 🌸 Je m'appelle ${n[0]}.\n\nJe voudrais commander : ${n[1]} (${n[2]})`+(n[3]?`\n📅 Pour le : ${n[3]}`:'')+( n[4]?`\n✨ Détails : ${n[4]}`:'')+'\n\nMerci ! 🎂',
+    tabAll:'Catalogue', tabLivraison:'Livraison',
     waHello:'Bonjour Mila ! 🌸 Je voudrais passer une commande',
   }
 };
@@ -1079,13 +1007,184 @@ function renderChips() {
     tags.map(tag => `<button class="cat-chip${activeChip===tag?' active':''}" onclick="filterCat('${tag.replace(/'/g,"\\'")}')"> ${tag}</button>`).join('');
 }
 
+const FR_PAGES = ['page_03','page_04','page_05','page_06','page_07','page_09','page_10','page_11','page_12','page_14','page_15','page_16','page_18','page_19','page_20','page_21'];
+const ES_GROUPS = [
+  { section:'SABORES TRADICIONALES', tags:['NYC XL'], horiz:false },
+  { section:'SABORES SIGNATURE', tags:['NYC Signature'], horiz:false },
+  { section:'MINI NYC · SABORES TRADICIONALES', tags:['Mini NYC'], horiz:false },
+  { section:'MINI NYC · SABORES SIGNATURE', tags:['Mini Signature'], horiz:false },
+  { section:'BROWNIES', tags:['Brownies'], horiz:true },
+  { section:'CAKES', tags:['Cakes'], horiz:false }
+];
+function renderAllCatalog() {
+  const el = document.getElementById('cat-all');
+  if (!el) return;
+  if (lang === 'fr') {
+    el.innerHTML = FR_PAGES.map(p => `<img src="catalogue/${p}.jpg" alt="">`).join('');
+    return;
+  }
+  // ES: clean catalog — one product per card, large photos
+  const P = 'photos_clean/';
+  const sb = (title) => `<div class="es-section-break"><div class="esb-brand">PETIT BONHEUR</div><div class="esb-line"></div><div class="esb-title">${title}</div></div>`;
+  const card = (img, name, desc, pos, qty, note) => `
+<div class="es-card">
+  <img src="${P}${img}" alt="" style="object-position:center ${pos||'25%'}">
+  <div class="es-card-body">
+    ${qty ? `<div class="es-card-qty">${qty}</div>` : ''}
+    <div class="es-card-name">${name}</div>
+    <div class="es-card-desc">${desc}</div>
+    ${note ? `<div class="es-card-note">${note}</div>` : ''}
+  </div>
+</div>`;
+  el.innerHTML = `<div class="es-catalog-wrap">
+
+<div class="es-cover-page"><img src="catalogue/page_02.jpg" alt="NYC Cookies XL"></div>
+
+${sb('SABORES TRADICIONALES')}
+${card('nyc_choc_noir.jpg','NYC Chocolate Negro','Una cookie generosa con bordes dorados y crujientes, con un centro suave repleto de grandes trozos de chocolate negro. Un toque de amargor que equilibra la dulzura de la masa.')}
+${card('nyc_cafe.jpg','NYC Café','Una cookie de café, suave por dentro y ligeramente crujiente por los bordes, con generosos trozos de chocolate negro.')}
+${card('nyc_choc_lait.jpg','NYC Chocolate con Leche','Una cookie con bordes dorados y centro suave, repleta de generosos trozos de chocolate con leche que se funden en la boca.')}
+${card('nyc_choc_blanc.jpg','NYC Chocolate Blanco','Bajo sus bordes dorados y crujientes, un centro suave repleto de generosos trozos de chocolate blanco, dulce y cremoso.')}
+
+${sb('SABORES GOURMETS')}
+${card('nyc_brownie.jpg','NYC Brownie','Generosos trozos de brownie fundente se esconden en toda la masa. En cada bocado, la suavidad de la cookie se encuentra con la intensidad del chocolate.')}
+${card('nyc_mms.jpg',"NYC M&M's","Los M&M's de cacahuete crujen al morderlos. Su cobertura colorida y dulce se combina con el ligero amargor de los trozos de chocolate negro.")}
+
+${sb('SABORES SIGNATURE')}
+${card('nyc_biscoff.jpg','NYC Biscoff','El especuloos en dos texturas. Primero, los trozos crujientes de galletas Biscoff en la masa, luego un corazón fundente de crema de especuloos con notas de caramelo y canela.')}
+${card('nyc_tiramisu.jpg','NYC Tiramisú','El tiramisú para morder. Una masa con delicadas notas de café envuelve un generoso corazón de crema de tiramisú, suave y cremosa.')}
+${card('nyc_kinder.jpg','NYC Kinder Country','Un guiño a las meriendas de la infancia. Los trozos de Kinder Country aportan el crujiente de los cereales inflados, mientras que los generosos trozos de chocolate con leche se funden en la boca.')}
+${card('nyc_brigadeiro.jpg','NYC Brigadeiro Ruby','Un corazón cremoso de brigadeiro de frutos rojos aporta un toque ácido que combina con la dulzura de los trozos de chocolate blanco.')}
+
+<div class="es-cover-page"><img src="catalogue/page_08.jpg" alt="Mini NYC Cookies"></div>
+
+${sb('SABORES TRADICIONALES')}
+${card('mini_choc_noir.jpg','Mini NYC Chocolate Negro','Una cookie generosa con bordes dorados y crujientes, con un centro suave repleto de grandes trozos de chocolate negro.','center 40%')}
+${card('mini_cafe.jpg','Mini NYC Café','Una cookie de café, suave por dentro y ligeramente crujiente por los bordes, con generosos trozos de chocolate negro.','center 40%')}
+${card('mini_choc_lait.jpg','Mini NYC Chocolate con Leche','Una cookie con bordes dorados y centro suave, repleta de generosos trozos de chocolate con leche que se funden en la boca.','center 40%')}
+${card('mini_choc_blanc.jpg','Mini NYC Chocolate Blanco','Bajo sus bordes dorados y crujientes, un centro suave repleto de generosos trozos de chocolate blanco, dulce y cremoso.','center 40%')}
+
+${sb('SABORES GOURMETS')}
+${card('mini_brownie.jpg','Mini NYC Brownie','Generosos trozos de brownie fundente se esconden en toda la masa. En cada bocado, la suavidad de la cookie se encuentra con la intensidad del chocolate.','center 40%')}
+${card('mini_mms.jpg',"Mini NYC M&M's","Los M&M's de cacahuete crujen al morderlos. Su cobertura colorida y dulce se combina con el ligero amargor de los trozos de chocolate negro.",'center 40%')}
+
+${sb('SABORES SIGNATURE')}
+${card('mini_biscoff.jpg','Mini NYC Biscoff','El especuloos en dos texturas. Trozos crujientes de galletas Biscoff en la masa y un corazón fundente de crema de especuloos con notas de caramelo y canela.','center 40%')}
+${card('mini_brigadeiro.jpg','Mini NYC Brigadeiro Ruby','Un corazón cremoso de brigadeiro de frutos rojos aporta un toque ácido que combina con la dulzura de los trozos de chocolate blanco.','center 40%')}
+
+<div class="es-cover-page"><img src="catalogue/page_13.jpg" alt="Brownies"></div>
+
+${sb('BROWNIES')}
+${card('brownies_mini.jpg','Mini Brownies','Pequeños bocados fundentes, bañados en fudge de chocolate.','center 50%','Caja de 8 unidades')}
+${card('brownie_duo.jpg','Dúo de Brownies','Para disfrutar entre dos, hasta la última miga.','center 50%','Caja de 2 porciones grandes')}
+${card('brownie_partager.jpg','Brownie para compartir','Un gran brownie para disfrutar en familia o con amigos.','center 50%','9 porciones')}
+
+${sb('VERSIÓN GOURMAND')}
+${card('brownie_gourmand.jpg','Caja de 9 porciones','Brownies fundentes para deleitar a toda la mesa. Para el baño, elige entre el fudge de chocolate, la salsa de especuloos y el caramelo salado.','center 50%','','Toppings opcionales. El suplemento varía según tu selección.')}
+${card('brownie_gourmand.jpg','Caja de 16 mini porciones','Brownies fundentes para deleitar a toda la mesa. Para el baño, elige entre el fudge de chocolate, la salsa de especuloos y el caramelo salado.','center 50%','','Toppings opcionales. El suplemento varía según tu selección.')}
+
+<div class="es-html-cover">
+  <img src="${P}cake_orange_grec.jpg" alt="" style="width:100%;height:185px;object-fit:cover;object-position:center 30%;display:block;">
+  <div class="es-cover-center" style="background:#f9bece;">
+    <div class="es-cover-label">PETIT BONHEUR</div>
+    <div style="display:flex;align-items:center;gap:8px;color:#c47090;width:120px;margin:4px 0;"><span style="flex:1;height:1px;background:#c47090;display:block;"></span><span style="font-size:11px;">✿</span><span style="flex:1;height:1px;background:#c47090;display:block;"></span></div>
+    <div class="es-cover-title">Cakes<br><span style="font-size:21px;font-style:italic;">a la peruana</span></div>
+    <div class="es-cover-sub">Dulces Momentos</div>
+  </div>
+  <img src="${P}cake_chocolat.jpg" alt="" style="width:100%;height:185px;object-fit:cover;object-position:center 30%;display:block;">
+</div>
+
+${card('cake_orange_grec.jpg','Cake de yogur griego con naranja','El yogur griego le da a este cake una miga tierna y esponjosa. La naranja aporta una nota fresca y delicadamente ácida.','center 40%')}
+${card('cake_orange.jpg','Cake de naranja','Bajo su cremoso glaseado de queso fresco y naranja, este cake revela una miga esponjosa con aroma a cítricos.','center 40%')}
+${card('cake_citron.jpg','Cake de limón y arándanos','Los arándanos se esconden en una miga esponjosa perfumada con limón. Un glaseado de limón aporta el toque final, dulce y ácido.','center 40%')}
+${card('cake_vanille.jpg','Cake de yogur y vainilla','Una fina corteza dorada da paso a una miga esponjosa de yogur, delicadamente perfumada con vainilla.','center 40%')}
+${card('cake_pepites.jpg','Cake de pepitas de chocolate','El yogur griego le da a la miga toda su esponjosidad. Bajo un velo de azúcar glass, cada rebanada revela generosas pepitas de chocolate.','center 40%')}
+${card('cake_chocolat.jpg','Cake de chocolate','Una cremosa ganache de chocolate cubre la parte superior del cake y cae por los bordes. Bajo esta capa fundente, la miga es tierna e intensamente achocolatada.','center 40%')}
+${card('cake_carottes.jpg','Cake de zanahoria y frutos secos','Los trozos de frutos secos aportan crujiente a la esponjosa miga de zanahoria. Un glaseado de queso fresco cubre la parte superior.','center 40%')}
+
+</div>`;
+}
+function renderLivraison() {
+  const el = document.getElementById('cat-livraison');
+  if (!el) return;
+  if (lang === 'fr') {
+    el.innerHTML = `<img src="catalogue/page_26.jpg" alt=""><img src="catalogue/page_27.jpg" alt=""><img src="catalogue/page_28.jpg" alt="">`;
+    return;
+  }
+  el.innerHTML = `
+<div class="es-html-cover" style="max-width:100%;">
+  <img src="catalogue/page_26.jpg" alt="" style="width:100%;height:380px;object-fit:cover;object-position:center;display:block;filter:brightness(.85);">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:rgba(249,190,206,.35);">
+    <div class="es-cover-label" style="text-shadow:0 1px 4px rgba(255,255,255,.6);">PETIT BONHEUR</div>
+    <div style="display:flex;align-items:center;gap:8px;color:#8a3050;width:100px;"><span style="flex:1;height:1px;background:#8a3050;display:block;"></span><span style="font-size:11px;">✿</span><span style="flex:1;height:1px;background:#8a3050;display:block;"></span></div>
+    <div class="es-cover-title" style="color:#3d1f28;font-size:34px;text-shadow:0 1px 8px rgba(255,255,255,.5);">Envíos</div>
+    <div class="es-cover-sub" style="color:#8a3050;">Dulces Momentos</div>
+  </div>
+</div>
+<div class="es-pdf-page" style="max-width:100%;width:100%;">
+  <span class="es-corner tl">✿</span><span class="es-corner tr">✿</span><span class="es-corner bl">✿</span><span class="es-corner br">✿</span>
+  <div class="es-page-header"><div class="es-page-brand">PETIT BONHEUR</div><div class="es-page-tagline">Dulces Momentos</div></div>
+  <div class="es-delivery-title">ENTREGAS LOCALES</div>
+  <div class="es-delivery-sub">Niza y alrededores</div>
+  <div class="es-delivery-section">
+    <table class="es-delivery-table">
+      <tr><th>ZONA</th><th style="text-align:right;">GASTOS DE ENVÍO</th></tr>
+      <tr><td>Niza</td><td class="es-dl-r">5 €</td></tr>
+      <tr><td><strong>Municipios cercanos</strong><span class="es-dl-sub">Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche-sur-Mer y La Trinité</span></td><td class="es-dl-r">8 €</td></tr>
+      <tr><td>Otros municipios de los Alpes Marítimos</td><td class="es-dl-r" style="font-size:9.5px;white-space:normal;">Contáctanos</td></tr>
+    </table>
+  </div>
+  <div class="es-delivery-section">
+    <div class="es-delivery-stitle">PUNTO DE RECOGIDA</div>
+    <table class="es-delivery-table"><tr><td><strong>Nice Nord</strong></td><td style="text-align:right;font-size:10.5px;">Horario a convenir</td></tr></table>
+  </div>
+  <div class="es-delivery-section">
+    <div class="es-delivery-stitle">DÍAS DE ENTREGA</div>
+    <table class="es-delivery-table">
+      <tr><td><strong>A cargo nuestro</strong></td><td style="text-align:right;font-size:10.5px;">A convenir</td></tr>
+      <tr><td><strong>Por transportista</strong></td><td style="text-align:right;font-size:10.5px;">De lunes a miércoles</td></tr>
+    </table>
+    <div class="es-cierre-label">CIERRE DE PEDIDOS</div>
+    <div class="es-cierre">Cada sábado por la noche.</div>
+  </div>
+  <div class="es-page-footer">📷 @petitbonheurb</div>
+</div>
+<div class="es-pdf-page" style="max-width:100%;width:100%;">
+  <span class="es-corner tl">✿</span><span class="es-corner tr">✿</span><span class="es-corner bl">✿</span><span class="es-corner br">✿</span>
+  <div class="es-page-header"><div class="es-page-brand">PETIT BONHEUR</div><div class="es-page-tagline">Dulces Momentos</div></div>
+  <div class="es-delivery-title">ENVÍOS POR TODA FRANCIA</div>
+  <div class="es-delivery-sub">Nuestros dulces entregados a tu puerta, por toda Francia</div>
+  <div class="es-delivery-section">
+    <table class="es-delivery-table">
+      <tr><th>TRANSPORTISTA</th><th>TARIFA</th><th style="text-align:right;">PLAZO</th></tr>
+      <tr><td><strong>Shop2Shop</strong><span class="es-dl-sub">Punto de recogida</span></td><td>Desde 4,50 €</td><td style="text-align:right;font-size:10px;">2–4 días</td></tr>
+      <tr><td><strong>Mondial Relay</strong><span class="es-dl-sub">Punto de recogida / Taquilla</span></td><td>Desde 5,99 €</td><td style="text-align:right;font-size:10px;">3–5 días</td></tr>
+      <tr><td><strong>Colissimo</strong><span class="es-dl-sub">Punto de recogida</span></td><td>Desde 8,89 €</td><td style="text-align:right;font-size:10px;">24–48 h</td></tr>
+      <tr><td><strong>Colissimo</strong><span class="es-dl-sub">A domicilio</span></td><td>Desde 9,59 €</td><td style="text-align:right;font-size:10px;">24–48 h</td></tr>
+      <tr><td><strong>Chrono Relais 13</strong><span class="es-dl-sub">Punto de recogida</span></td><td>Desde 8,50 €</td><td style="text-align:right;font-size:10px;white-space:nowrap;">Al día siguiente<br>antes de las 18h</td></tr>
+    </table>
+  </div>
+  <div class="es-delivery-section">
+    <div class="es-delivery-stitle">DÍAS DE EXPEDICIÓN</div>
+    <table class="es-delivery-table">
+      <tr><td><strong>Económico</strong></td><td style="text-align:right;font-size:10px;">Salidas los lunes y martes</td></tr>
+      <tr><td><strong>Express</strong></td><td style="text-align:right;font-size:10px;">Salidas de lunes a miércoles</td></tr>
+    </table>
+  </div>
+  <div class="es-delivery-note"><strong>Tarifas indicativas para un paquete de hasta 1 kg.</strong>El precio final depende del peso, las dimensiones y el destino.</div>
+  <div class="es-page-footer">📷 @petitbonheurb</div>
+</div>`;
+}
+
 window.showCat = function(cat) {
-  ['all','nyc','mini','brownies','cakes','livraison'].forEach(c => {
+  ['all','livraison'].forEach(c => {
     const el = document.getElementById('cat-'+c);
     if (el) el.classList.toggle('active', c === cat);
   });
-  document.querySelectorAll('.cat-tab').forEach((btn, i) => {
-    btn.classList.toggle('active', ['all','nyc','mini','brownies','cakes','livraison'][i] === cat);
+  if (cat === 'all') renderAllCatalog();
+  if (cat === 'livraison') renderLivraison();
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.id === 'tab-' + cat);
   });
   document.getElementById('catalog').scrollIntoView({behavior:'smooth', block:'start'});
 };
@@ -1109,7 +1208,7 @@ function renderCards() {
     <div class="card rv" onclick="openModal(${originalIndex})">
       <div class="card-name">${pname}</div>
       <div class="card-img">
-        <img src="${p.photo||''}" alt="${pname}" loading="lazy" onerror="this.style.display='none'">
+        <img src="${p.photo||''}" alt="${pname}" onerror="this.style.display='none'">
       </div>
     </div>`;
   }).join('');
@@ -1173,6 +1272,10 @@ function applyLang() {
   g('ml1').textContent = t.ml1; g('m-nom').placeholder = t.mPh1;
   g('ml2').textContent = t.ml2;
   g('ml3').textContent = t.ml3; g('m-det').placeholder = t.mPh3;
+  g('tab-all').textContent = t.tabAll;
+  g('tab-livraison').textContent = t.tabLivraison;
+  renderAllCatalog();
+  renderLivraison();
   renderCards(); renderChips();
 }
 
@@ -1182,23 +1285,24 @@ function applyConfig() {
   const waMsg = encodeURIComponent(T[lang].waHello);
   const full = waUrl + '?text=' + waMsg;
   const igUrl = 'https://www.instagram.com/' + cfg.ig;
-  document.getElementById('hero-wa').href = full;
-  document.getElementById('nav-wa-btn').href = full;
-  document.getElementById('float-wa').href = full;
-  document.getElementById('ab-wa').href = full;
-  document.getElementById('ab-ig').href = igUrl;
-  document.getElementById('ab-ig').textContent = '📸 @' + cfg.ig;
-  document.getElementById('ft-ig').href = igUrl;
-  document.getElementById('ab-loct').textContent = '📍 ' + cfg.loc;
-  document.getElementById('ab-bio').textContent = cfg.bio;
-  document.getElementById('ab-name').textContent = cfg.nom;
-  document.getElementById('ab-loc').textContent = '📍 ' + cfg.loc;
-  document.getElementById('ab-chips').innerHTML = cfg.tags.split(',').map(t => `<span class="about-chip">${t.trim()}</span>`).join('');
-  document.getElementById('ped-wa-btn').onclick = () => window.open(full, '_blank');
+  const se = id => document.getElementById(id);
+  const sh = (id, v) => { const el = se(id); if (el) el.href = v; };
+  const st = (id, v) => { const el = se(id); if (el) el.textContent = v; };
+  sh('hero-wa', full); sh('nav-wa-btn', full); sh('float-wa', full);
+  sh('ab-wa', full); sh('ab-ig', igUrl); sh('ft-ig', igUrl);
+  st('ab-ig', '📸 @' + cfg.ig);
+  st('ab-loct', '📍 ' + cfg.loc); st('ab-bio', cfg.bio);
+  st('ab-name', cfg.nom); st('ab-loc', '📍 ' + cfg.loc);
+  const chips = se('ab-chips');
+  if (chips) chips.innerHTML = cfg.tags.split(',').map(t => `<span class="about-chip">${t.trim()}</span>`).join('');
+  const pedWa = se('ped-wa-btn');
+  if (pedWa) pedWa.onclick = () => window.open(full, '_blank');
   if (cfg.logoUrl) {
     ['hero-logo-img','about-photo-img'].forEach(id => { const el = document.getElementById(id); if (el) el.src = cfg.logoUrl });
     document.querySelectorAll('.nav-logo-ring img, .l-logo img').forEach(el => el.src = cfg.logoUrl);
   }
+  renderAllCatalog();
+  renderLivraison();
   renderCards();
   renderChips();
   applyLang();
@@ -1238,3 +1342,4 @@ initReveal();
 </script>
 </body>
 </html>
+
