@@ -216,7 +216,11 @@ footer p{color:#E6D2CD}
 footer .wrap{align-items:center}
 footer .soc{gap:10px}
 footer .soc a{width:52px;height:52px;background:rgba(255,255,255,.1);color:#fff}
-footer .soc a:hover{background:var(--mauve)}
+footer .soc a{transition:transform .2s}
+footer .soc a:is(:hover,:active,:focus-visible){transform:scale(1.08)}
+footer .soc a[href*="wa.me"]:is(:hover,:active,:focus-visible){background:#25D366}
+footer .soc a[href*="instagram"]:is(:hover,:active,:focus-visible){background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5)}
+footer .soc a[href*="tiktok"]:is(:hover,:active,:focus-visible){background:#000}
 footer .soc svg{width:25px;height:25px}
 
 
