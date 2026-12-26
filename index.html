@@ -257,6 +257,18 @@ pre{font:400 14px/1.5 var(--text);white-space:pre-wrap;background:var(--white);b
 .empty{padding-top:10px}
 .empty .btn{margin-top:18px;width:100%}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--cocoa);color:#fff;border-radius:14px;padding:12px 20px;font-size:15px;width:max-content;max-width:calc(100% - 36px);text-align:center;pointer-events:none}
+/* iPhone et ecrans tactiles */
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:active,.add:active,.box:active,.qty button:active,.cartbtn:active{transform:scale(.96)}
+.qty,.box,nav a{-webkit-user-select:none;user-select:none}
+.f input{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
+.f input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+@media(hover:none){
+  .add:hover,.qty button:hover{background:var(--pink)}
+  .add:active,.qty button:active{background:var(--petal)}
+  .box:not(.on):hover{border-color:var(--line)}
+  .door:hover .art{transform:none}
+}
 </style>
 </head>
 <body>
