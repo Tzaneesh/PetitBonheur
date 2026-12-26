@@ -286,7 +286,7 @@ a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-co
 
 <header id="top">
   <div class="wrap bar">
-    <a class="brand" href="#/" aria-label="Petit Bonheur, accueil"><img id="logo" alt="" width="46" height="46">Petit Bonheur</a>
+    <a class="brand" href="/" data-nav="" aria-label="Petit Bonheur, accueil"><img id="logo" alt="" width="46" height="46">Petit Bonheur</a>
     <nav id="tabs" aria-label="Pages"></nav>
     <div class="soc" id="soc"></div>
     <button class="cartbtn" data-act="open">Panier <b id="cart-count">0</b></button>
@@ -395,7 +395,14 @@ const find = (k,id) => (COOKIES[k] ? flat(k) : OTHERS[k]).find(p => p[0] === id)
 const sum = o => Object.values(o).reduce((a,b) => a + b, 0);
 const eur = n => (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')) + ' €';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const route = () => { const r = location.hash.replace(/^#\/?/, ''); return PAGES.some(p => p[0] === r) ? r : '' };
+// Adresses : /cookies, /brownies... Le fichier 404.html les renvoie ici sous la forme /?cookies. Les anciens liens #/cookies restent acceptes.
+const readRoute = () => { const r = /^#\/./.test(location.hash) ? location.hash.slice(2) : location.search.slice(1).split(/[&=]/)[0] || location.pathname.split('/').pop(); return PAGES.some(p => p[0] === r) ? r : '' };
+const pageUrl = r => '/' + r;
+let current = readRoute();
+const route = () => current;
+if (location.protocol.startsWith('http')) try { history.replaceState(null, '', pageUrl(current)) } catch {}
+function show(r){ current = r; render(); scrollTo(0, 0); if ($('drawer').hidden) $('page').focus({ preventScroll:true }) }
+function go(r){ if (r !== current) try { history.pushState(null, '', pageUrl(r)) } catch {} show(r) }
 const pl = (n,w) => `${n} ${w}${n > 1 ? 's' : ''}`;
 
 let fmt = 'xl', miniSize = 24, sent = false, lastFocus = null;
@@ -448,11 +455,11 @@ const deadlineText = m => m[3] ? `Commandez ${limit(m[3][3])}, envoi le ${shipDa
 const closingText = () => `<span>Commandes : <b>${limit(6)}</b></span> <span>Envoi express : <b>${limit(2)}</b></span>`;
 
 function viewHome(){
-  const door = (href, k, h, p, price) => `<a class="door" href="#/${href}">${art(k,'b')}<h3>${h}</h3><p>${p}</p><b>${price}</b></a>`;
+  const door = (href, k, h, p, price) => `<a class="door" href="/${href}" data-nav="${href}">${art(k,'b')}<h3>${h}</h3><p>${p}</p><b>${price}</b></a>`;
   return `<div class="poster home">${art('xl','a')}${art('xl','b')}<div>${FLEUR}
       <h1>Un petit bonheur, fait main à Nice</h1>
       <p>Mila prépare vos cookies XL, vos brownies et vos cakes. Composez votre boîte, elle s’occupe du reste.</p>
-      <div class="acts"><a class="btn" href="#/cookies">Composer ma boîte</a></div></div></div>
+      <div class="acts"><a class="btn" href="/cookies" data-nav="cookies">Composer ma boîte</a></div></div></div>
     <div class="closing">${closingText()}</div>
 
     <section class="wrap"><div class="head"><h2>De quoi avez-vous envie ?</h2></div>
@@ -464,7 +471,7 @@ function viewHome(){
 
     <section class="wrap"><div class="head"><h2>Les cookies Signature</h2><p>Un cœur fondant ou des morceaux généreux : nos quatre parfums les plus travaillés.</p></div>
       <div class="grid">${COOKIES.xl[2][2].map(p => cookieCard('xl', p)).join('')}</div>
-      <p style="margin-top:20px"><a class="link" href="#/cookies">Voir tous les parfums</a></p></section>
+      <p style="margin-top:20px"><a class="link" href="/cookies" data-nav="cookies">Voir tous les parfums</a></p></section>
 
     <section class="wrap how"><div class="head"><h2>Commander prend deux minutes</h2><p>Vous ne payez rien sur le site : Mila confirme d’abord votre commande avec vous.</p></div>
       <ol>
@@ -475,7 +482,7 @@ function viewHome(){
 
     <section class="wrap"><div class="gift">${art('ship','b')}<h2>Chez vous, ou chez quelqu’un que vous aimez</h2>
       <ul><li>Retrait à Nice Nord <b>Gratuit</b></li><li>Livraison à Nice <b>5 €</b></li><li>Communes proches <b>8 €</b></li><li>Partout en France <b>dès 4,50 €</b></li></ul>
-      <a class="btn" href="#/livraison">Voir la livraison</a></div></section>`;
+      <a class="btn" href="/livraison" data-nav="livraison">Voir la livraison</a></div></section>`;
 }
 
 function cookieCard(k, p){
@@ -532,7 +539,7 @@ function viewShip(){
 function render(){
   const r = route(), name = (PAGES.find(p => p[0] === r) || [])[1];
   document.title = name ? `${name} · Petit Bonheur by Mila` : 'Petit Bonheur by Mila · Cookies, brownies et cakes à Nice';
-  $('tabs').innerHTML = PAGES.map(([h,n]) => `<a href="#/${h}" ${h === r ? 'class="on" aria-current="page"' : ''}>${n}</a>`).join('');
+  $('tabs').innerHTML = PAGES.map(([h,n]) => `<a href="/${h}" data-nav="${h}" ${h === r ? 'class="on" aria-current="page"' : ''}>${n}</a>`).join('');
   $('page').innerHTML = { cookies:viewCookies, brownies:viewBrownies, cakes:viewCakes, livraison:viewShip, '':viewHome }[r]();
   sync();
 }
@@ -578,7 +585,7 @@ function sync(){
 /* ── Panier ── */
 function renderCart(){
   const head = `<div class="dh"><h2 id="cart-title">Votre commande</h2><button class="close" data-act="close" aria-label="Fermer le panier">✕</button></div>`;
-  if (!cart.length) { $('drawer').innerHTML = head + `<div class="empty"><p>Votre panier est vide pour l’instant.</p><a class="btn" href="#/cookies" data-act="close">Composer une boîte de cookies</a><a class="btn light" href="#/brownies" data-act="close">Voir les brownies</a></div>`; return }
+  if (!cart.length) { $('drawer').innerHTML = head + `<div class="empty"><p>Votre panier est vide pour l’instant.</p><a class="btn" href="/cookies" data-nav="cookies" data-act="close">Composer une boîte de cookies</a><a class="btn light" href="/brownies" data-nav="brownies" data-act="close">Voir les brownies</a></div>`; return }
   const m = MODES[form.mode], today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0,10);
   if (form.date && form.date < today) form.date = '';
   $('drawer').innerHTML = head +
@@ -713,7 +720,7 @@ document.addEventListener('click', e => {
     cart = cart.filter(x => !x.f || (x.k === 'xl' ? sum(x.f) >= XL_MIN : SIZES.mini.some(z => z[0] === sum(x.f))));
     fmt = l.k; box[l.k] = l.f; if (l.k === 'mini') miniSize = l.s;
     save(); showCart(false);
-    route() === 'cookies' ? render() : location.hash = '#/cookies';
+    route() === 'cookies' ? render() : go('cookies');
   }
 });
 
@@ -727,7 +734,12 @@ document.addEventListener('input', e => {
   syncCart();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) showCart(false) });
-addEventListener('hashchange', () => { render(); scrollTo(0, 0); if ($('drawer').hidden) $('page').focus({ preventScroll:true }) });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-nav]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); go(a.dataset.nav);
+});
+addEventListener('popstate', () => show(readRoute()));
 
 $('logo').src = $('favicon').href = IMG.logo;
 const social = (h, label, icon) => `<a href="${h}" target="_blank" rel="noopener" aria-label="Petit Bonheur sur ${label}">${icon}</a>`;
