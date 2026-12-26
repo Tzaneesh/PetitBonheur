@@ -106,6 +106,8 @@ nav a.on{color:var(--cocoa);background:var(--pink)}
 }
 .closing{background:var(--cocoa);color:#fff;text-align:center;padding:12px var(--gr) 12px var(--gl);font-size:15px}
 .closing b{color:var(--petal)}
+.closing span{display:inline-block;margin:0 14px}
+.f .when{font-size:15px;color:var(--mauve);font-weight:600;margin-top:7px}
 
 section{padding-top:76px}
 .head{max-width:36em;margin-bottom:26px}
@@ -297,11 +299,20 @@ const IMG = {"brownies_mini":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD
 /* ───────── À modifier ici : contacts, prix, parfums ───────── */
 const contact = { wa:'33681927202', tel:'06 81 92 72 02', ig:'petitbonheurb', tiktok:'petit.bonheurby' };
 
+const MINI_STEP = 4; // minis : minimum par parfum, puis de 4 en 4 (16, 24, 32 et 48 doivent être divisibles par ce chiffre)
 const XL_MIN = 4, XL_MAX = 48, XL_UNIT = 4.5, SIG_XL = .5, SIG_MINI = 2;
 const SIZES = { xl:[[4,18],[6,26],[8,34],[12,49]], mini:[[16,18],[24,26],[32,34],[48,49]] };
 
-// [nom, prix (null = à confirmer), demande la ville ?]
-const MODES = [['Retrait à Nice Nord',0,0],['Livraison à Nice',5,0],['Livraison communes proches',8,1],['Envoi par transporteur',null,1]];
+// Transporteurs : [nom, détail, prix, dernier jour de commande, jour d'envoi]   (1 = lundi, 2 = mardi, 3 = mercredi, 6 = samedi)
+const CARRIERS = [
+  ['Shop2Shop','Point relais, 2 à 4 jours','dès 4,50 €',6,2],
+  ['Mondial Relay','Point relais ou locker, 3 à 5 jours','dès 5,99 €',6,1],
+  ['Chrono Relais 13','Point relais, le lendemain avant 18 h','dès 8,50 €',2,3],
+  ['Colissimo point de retrait','24 à 48 h','dès 8,89 €',2,3],
+  ['Colissimo à domicile','24 à 48 h','dès 9,59 €',2,3]
+];
+// [nom, prix (null = à confirmer), demande la ville ?, transporteur]
+const MODES = [['Retrait à Nice Nord',0,0],['Livraison à Nice',5,0],['Livraison communes proches',8,1], ...CARRIERS.map(c => ['Envoi ' + c[0],null,1,c])];
 
 // [photo, nom, description, signature]
 const COOKIES = {
@@ -355,7 +366,6 @@ const OTHERS = {
   ]
 };
 const LOCAL = [['Retrait à Nice Nord','Horaire à convenir avec Mila','Gratuit'],['Nice','','5 €'],['Communes proches','Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche-sur-Mer, La Trinité','8 €'],['Autres communes des Alpes-Maritimes','','Nous contacter']];
-const FRANCE = [['Shop2Shop','Point relais, 2 à 4 jours','dès 4,50 €'],['Mondial Relay','Point relais ou locker, 3 à 5 jours','dès 5,99 €'],['Chrono Relais 13','Point relais, le lendemain avant 18 h','dès 8,50 €'],['Colissimo','Point de retrait, 24 à 48 h','dès 8,89 €'],['Colissimo','À domicile, 24 à 48 h','dès 9,59 €']];
 /* ───────────────────────────────────────────────────────────── */
 
 const PAGES = [['cookies','Cookies'],['brownies','Brownies'],['cakes','Cakes'],['livraison','Livraison']];
@@ -382,7 +392,8 @@ let fmt = 'xl', miniSize = 24, sent = false, lastFocus = null;
 const box = { xl:{}, mini:{} };
 const nap = {};
 let form = Object.assign({ name:'', date:'', mode:0, city:'', people:'', det:'' }, store.get('pb-form'));
-let cart = (store.get('pb-cart') || []).filter(l => { try { return !!lineInfo(l) } catch { return false } });
+if (!MODES[form.mode]) form.mode = 0;
+let cart = (store.get('pb-cart') || []).filter(l => { try { return !!lineInfo(l) && !(l.k === 'mini' && Object.values(l.f).some(q => q % MINI_STEP)) } catch { return false } });
 
 /* ── Prix ── */
 function xlBase(n){
@@ -417,12 +428,14 @@ const poster = (k, h, p) => `<div class="poster inner">${art(k,'a')}${art(k,'b')
 const rows = r => r.map(x => `<div class="row"><span>${x[0]}${x[1] ? `<small>${x[1]}</small>` : ''}</span><b>${x[2]}</b></div>`).join('');
 const waLink = t => `https://wa.me/${contact.wa}?text=${encodeURIComponent(t)}`;
 
-function closingText(){
-  const d = new Date(), left = (6 - d.getDay() + 7) % 7;
-  if (!left) return 'Commandes de la semaine : clôture <b>ce soir</b>';
-  d.setDate(d.getDate() + left);
-  return `Prochaine clôture des commandes : <b>samedi ${d.toLocaleDateString('fr-FR', { day:'numeric', month:'long' })} au soir</b>`;
-}
+/* ── Dates limites ── */
+const DAYS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const nextDay = (from, day, min) => { const d = new Date(from); d.setDate(d.getDate() + min + (day - d.getDay() - min + 14) % 7); return d };
+const longDate = d => d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+const limit = day => { const n = new Date(), d = nextDay(n, day, 0); return d.getDate() === n.getDate() ? 'jusqu’à ce soir' : 'jusqu’au ' + longDate(d) + ' au soir' };
+const shipDate = c => longDate(nextDay(nextDay(new Date(), c[3], 0), c[4], 1));
+const deadlineText = m => m[3] ? `Commandez ${limit(m[3][3])}, envoi le ${shipDate(m[3])}.` : `Commandez ${limit(6)}. Le jour se décide avec Mila.`;
+const closingText = () => `<span>Commandes : <b>${limit(6)}</b></span> <span>Envoi express : <b>${limit(2)}</b></span>`;
 
 function viewHome(){
   const door = (href, k, h, p, price) => `<a class="door" href="#/${href}">${art(k,'b')}<h3>${h}</h3><p>${p}</p><b>${price}</b></a>`;
@@ -466,7 +479,7 @@ function viewCookies(){
     <div class="wrap">
       <div class="fmt" role="group" aria-label="Format"><button data-act="fmt" data-k="xl" class="${xl ? 'on' : ''}" aria-pressed="${xl}">Cookies XL</button><button data-act="fmt" data-k="mini" class="${xl ? '' : 'on'}" aria-pressed="${!xl}">Mini cookies</button></div>
       <div class="quick"><h2>${xl ? 'Combien de cookies ?' : 'Quelle taille de boîte ?'}</h2>
-        <p>${xl ? 'Touchez une quantité et on vous prépare un assortiment, à modifier comme vous voulez. Ou choisissez directement vos parfums plus bas.' : 'Choisissez votre boîte, puis remplissez-la avec vos parfums.'}</p>
+        <p>${xl ? 'Touchez une quantité et on vous prépare un assortiment, à modifier comme vous voulez. Ou choisissez directement vos parfums plus bas.' : `Choisissez votre boîte, puis remplissez-la avec vos parfums : ${MINI_STEP} minis minimum par parfum.`}</p>
         <div class="boxes">${SIZES[fmt].map(([s,pr]) => `<button class="box" data-act="size" data-s="${s}"><strong>${s}</strong><span>${xl ? 'cookies' : 'minis'}</span><em>${pr} €</em></button>`).join('')}</div>
         <p class="note" style="margin-bottom:0">${xl ? 'Vous en voulez 5, 7 ou 10 ? C’est possible : 4,50 € le cookie.' : '<button class="link" data-act="fill">Compléter la boîte avec un assortiment</button>'}</p></div>
       ${COOKIES[fmt].map(([t,extra,items]) => `<div class="group"><h2>${t}</h2><span>${extra}</span></div><div class="grid">${items.map(p => cookieCard(fmt, p)).join('')}</div>`).join('')}
@@ -501,8 +514,8 @@ function viewShip(){
   return `${poster('ship','Retrait et livraison','À Nice, autour de Nice et partout en France.')}
     <div class="closing">${closingText()}</div>
     <div class="wrap" style="padding-top:48px"><div class="ship">
-      <div><h2>Nice et alentours</h2>${rows(LOCAL)}<p class="note">Le jour de livraison se décide avec Mila.</p></div>
-      <div><h2>Partout en France</h2>${rows(FRANCE)}<p class="note">Tarifs indicatifs pour un colis jusqu’à 1 kg. Le prix final dépend du poids, des dimensions et de la destination. Envois économiques le lundi et le mardi, envois express du lundi au mercredi.</p></div>
+      <div><h2>Nice et alentours</h2>${rows(LOCAL)}<p class="note">Commandez jusqu’au samedi soir. Le jour de retrait ou de livraison se décide avec Mila.</p></div>
+      <div><h2>Partout en France</h2>${rows(CARRIERS.map(c => [c[0], `${c[1]}<br>Commande jusqu’au ${DAYS[c[3]]} soir, envoi le ${DAYS[c[4]]}`, c[2]]))}<p class="note">Délais donnés par les transporteurs, à compter de l’envoi. Tarifs indicatifs pour un colis jusqu’à 1 kg : le prix final dépend du poids, des dimensions et de la destination.</p></div>
     </div></div>`;
 }
 
@@ -518,7 +531,8 @@ function render(){
 function qtyHtml(k, id){
   const q = box[k][id] || 0, n = esc(find(k,id)[1]), room = (k === 'xl' ? XL_MAX : miniSize) - sum(box[k]);
   const b = (act, step, label, txt, cls, off) => `<button data-act="${act}" data-step="${step}" data-k="${k}" data-id="${id}" class="${cls}" aria-label="${label} ${n}" ${off ? 'disabled' : ''}>${txt}</button>`;
-  return (q ? b('less',1,'Retirer un','−','') + `<output>${q}</output>` : '') + b('more',1,'Ajouter un','+','',room < 1) + (k === 'mini' ? b('more',4,'Ajouter quatre','+4','four',room < 4) : '');
+  const st = k === 'mini' ? MINI_STEP : 1, w = k === 'mini' ? st + ' minis' : 'un';
+  return (q ? b('less',st,`Retirer ${w}`,'−','') + `<output>${q}</output>` : '') + b('more',st,`Ajouter ${w}`,k === 'mini' && !q ? '+' + st : '+',k === 'mini' && !q ? 'four' : '',room < st);
 }
 
 function hint(n){
@@ -562,7 +576,7 @@ function renderCart(){
     cart.map((l,i) => { const x = lineInfo(l); return `<div class="line"><div class="top"><span>${esc(x.title)}</span><b>${x.price === null ? 'Sur devis' : eur(x.price)}</b></div>${x.parts.length ? `<small>${esc(x.parts.join(', '))}</small>` : ''}
       <div class="do">${l.f ? `<button class="link" data-act="edit" data-i="${i}">Modifier</button>` : `<div class="qty"><button data-act="dec" data-i="${i}" aria-label="Un de moins">−</button><output>${l.q || 1}</output><button data-act="inc" data-i="${i}" aria-label="Un de plus">+</button></div>`}<button class="link" data-act="rm" data-i="${i}">Retirer</button></div></div>` }).join('') +
     `<div class="f"><label for="f-name">Votre prénom</label><input id="f-name" data-f="name" autocomplete="given-name" value="${esc(form.name)}"><p class="err" id="e-name" hidden>Indiquez votre prénom pour que Mila sache qui commande.</p></div>
-     <div class="f"><label for="f-mode">Retrait ou livraison</label><select id="f-mode" data-f="mode">${MODES.map(([n,f],i) => `<option value="${i}" ${+form.mode === i ? 'selected' : ''}>${n} · ${f === null ? 'à confirmer' : f ? eur(f) : 'gratuit'}</option>`).join('')}</select></div>
+     <div class="f"><label for="f-mode">Retrait ou livraison</label><select id="f-mode" data-f="mode">${MODES.map(([n,f],i) => `<option value="${i}" ${+form.mode === i ? 'selected' : ''}>${n} · ${f === null ? MODES[i][3][2] : f ? eur(f) : 'gratuit'}</option>`).join('')}</select><p class="when" id="f-when"></p></div>
      <div class="f" id="w-city" ${m[2] ? '' : 'hidden'}><label for="f-city">Votre ville</label><input id="f-city" data-f="city" autocomplete="address-level2" value="${esc(form.city)}"></div>
      <div class="f"><label for="f-date">Pour quelle date ? <i>(facultatif)</i></label><input id="f-date" data-f="date" type="date" min="${today}" value="${esc(form.date)}"></div>
      ${cart.some(l => l.k === 'ck') ? `<div class="f"><label for="f-people">Cake : pour combien de personnes ?</label><input id="f-people" data-f="people" inputmode="numeric" value="${esc(form.people)}"></div>` : ''}
@@ -579,6 +593,7 @@ function syncCart(){
   $('f-total').textContent = totals().all;
   $('f-msg').textContent = orderMessage();
   $('w-city').hidden = !MODES[form.mode][2];
+  $('f-when').textContent = deadlineText(MODES[form.mode]);
 }
 function showCart(open){
   if (open) lastFocus = document.activeElement;
@@ -594,6 +609,7 @@ function orderMessage(){
   const lines = cart.flatMap(l => { const x = lineInfo(l); return [`• ${x.title} : ${x.price === null ? 'sur devis' : eur(x.price)}`, ...x.parts.map(p => '   ' + p)] });
   return ['Bonjour Mila ! Je voudrais commander :', '', ...lines, '',
     m[0] + (m[2] && form.city.trim() ? ` (${form.city.trim()})` : '') + (m[1] ? ` : ${eur(m[1])}` : ''),
+    m[3] ? `Envoi prévu le ${shipDate(m[3])}` : null,
     form.date ? `Pour le ${form.date.split('-').reverse().join('/')}` : null,
     cake && form.people.trim() ? `Cake pour ${form.people.trim()} personnes` : null,
     form.det.trim() ? `Précisions : ${form.det.trim()}` : null,
@@ -638,7 +654,7 @@ function fill(k, target){
   const ids = flat(k).filter(p => !p[3]).map(p => p[0]);
   while (sum(box[k]) < target) {
     const id = ids.reduce((a,b) => (box[k][b] || 0) < (box[k][a] || 0) ? b : a);
-    box[k][id] = (box[k][id] || 0) + 1;
+    box[k][id] = (box[k][id] || 0) + (k === 'mini' ? MINI_STEP : 1);
   }
 }
 
